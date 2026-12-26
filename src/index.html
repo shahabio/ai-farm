@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FarTech: AI farm proposal</title>
+<link rel="stylesheet" href="css/deck.css">
+</head>
+<body>
+<div id="stage">
+  <div id="world"><div id="tiles"></div><svg id="cables" viewBox="-2400 -2400 15400 9000"></svg></div>
+  <nav id="menu" aria-label="Pages" inert></nav>
+  <div id="logo"></div>
+  <div id="nav"><button id="theme"></button><button id="menu-btn" aria-controls="menu" aria-expanded="false">Menu</button><button id="prev">Previous</button><span id="count"></span><button id="next">Next</button></div>
+</div>
+<script src="js/logo.js"></script>
+<script>document.getElementById('logo').innerHTML = LOGO;</script>
+<script src="js/kit.js"></script>
+<script src="js/pages/who.js"></script>
+<script src="js/pages/telecom.js"></script>
+<script src="js/pages/bonanza.js"></script>
+<script src="js/pages/proposal.js"></script>
+<script src="js/pages/questions.js"></script>
+<script>
+  /* page still to build */
+  PAGES.push({ id: 'cost', name: 'Estimated cost' });
+</script>
+<script src="js/deck.js"></script>
+</body>
+</html>
