@@ -2,6 +2,7 @@
 :root{--bg:#0a1020;--panel:#121b30;--line:#2c3b59;--ink:#e8eef8;--mute:#95a3bd;--a:#8cc4ea;--b:#a153b3;--glow:#15233f;--disp:"DIN Alternate","Avenir Next","Segoe UI",system-ui,sans-serif;--body:"Avenir Next","Segoe UI",system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
 [data-theme=violet]{--bg:#0d0a16;--panel:#171226;--line:#372d52;--ink:#f0ecf8;--mute:#a79fbd;--a:#3fb6d0;--b:#a06be0;--glow:#1d1433}
 [data-theme=aubergine]{--bg:#1f0b21;--panel:#2f1332;--line:#5a2f5e;--ink:#f9f4f9;--mute:#bda6bf;--a:#36c5f0;--b:#b862c6;--glow:#35143a}
+[data-theme=slack]{--bg:#1a1d21;--panel:#24282d;--line:#43484f;--ink:#f0f0f1;--mute:#a3a6ab;--a:#2eb67d;--b:#a05cb5;--glow:#23282e}
 [data-theme=cold]{--bg:#0b1114;--panel:#121b20;--line:#2f414a;--ink:#e6eff0;--mute:#93a7ad;--a:#2aa897;--b:#9c63a6;--glow:#12262a}
 *{box-sizing:border-box;margin:0}
 html{height:100%;overflow:hidden}
