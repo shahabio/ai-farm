@@ -6,8 +6,9 @@
 <title>FarTech: AI farm proposal</title>
 <style>
 /* themes: --a is network and data, --b is AI and GPUs. Ink and orchid is the default. */
-:root{--bg:#0a1020;--panel:#121b30;--line:#2c3b59;--ink:#e8eef8;--mute:#95a3bd;--a:#8cc4ea;--b:#c06fd0;--glow:#15233f;--disp:"DIN Alternate","Avenir Next","Segoe UI",system-ui,sans-serif;--body:"Avenir Next","Segoe UI",system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+:root{--bg:#0a1020;--panel:#121b30;--line:#2c3b59;--ink:#e8eef8;--mute:#95a3bd;--a:#8cc4ea;--b:#a153b3;--glow:#15233f;--disp:"DIN Alternate","Avenir Next","Segoe UI",system-ui,sans-serif;--body:"Avenir Next","Segoe UI",system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
 [data-theme=violet]{--bg:#0d0a16;--panel:#171226;--line:#372d52;--ink:#f0ecf8;--mute:#a79fbd;--a:#3fb6d0;--b:#a06be0;--glow:#1d1433}
+[data-theme=aubergine]{--bg:#1f0b21;--panel:#2f1332;--line:#5a2f5e;--ink:#f9f4f9;--mute:#bda6bf;--a:#36c5f0;--b:#b862c6;--glow:#35143a}
 [data-theme=cold]{--bg:#0b1114;--panel:#121b20;--line:#2f414a;--ink:#e6eff0;--mute:#93a7ad;--a:#2aa897;--b:#9c63a6;--glow:#12262a}
 *{box-sizing:border-box;margin:0}
 html{height:100%;overflow:hidden}
@@ -469,7 +470,7 @@ const KIT = (() => {
   }).map(d => `<path d="${d}" class="la" style="stroke-width:9"/>`).join('');
 
   /* theme button: goes to the next theme and remembers it on this computer */
-  const THEMES = { ink: 'Ink and orchid', violet: 'Violet night', cold: 'Cold aisle' }, themeBtn = $('#theme'), root = document.documentElement;
+  const THEMES = { ink: 'Ink and orchid', violet: 'Violet night', cold: 'Cold aisle', aubergine: 'Aubergine' }, themeBtn = $('#theme'), root = document.documentElement;
   function theme(id, save) {
     if (!THEMES[id]) id = 'ink';
     root.dataset.theme = id; themeBtn.title = `Theme: ${THEMES[id]}`; themeBtn.setAttribute('aria-label', themeBtn.title + '. Change theme');

@@ -21,7 +21,7 @@
   }).map(d => `<path d="${d}" class="la" style="stroke-width:9"/>`).join('');
 
   /* theme button: goes to the next theme and remembers it on this computer */
-  const THEMES = { ink: 'Ink and orchid', violet: 'Violet night', cold: 'Cold aisle' }, themeBtn = $('#theme'), root = document.documentElement;
+  const THEMES = { ink: 'Ink and orchid', violet: 'Violet night', cold: 'Cold aisle', aubergine: 'Aubergine' }, themeBtn = $('#theme'), root = document.documentElement;
   function theme(id, save) {
     if (!THEMES[id]) id = 'ink';
     root.dataset.theme = id; themeBtn.title = `Theme: ${THEMES[id]}`; themeBtn.setAttribute('aria-label', themeBtn.title + '. Change theme');
