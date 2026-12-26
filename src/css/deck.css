@@ -1,0 +1,92 @@
+/* themes: --a is network and data, --b is AI and GPUs. Ink and orchid is the default. */
+:root{--bg:#0a1020;--panel:#121b30;--line:#2c3b59;--ink:#e8eef8;--mute:#95a3bd;--a:#8cc4ea;--b:#c06fd0;--glow:#15233f;--disp:"DIN Alternate","Avenir Next","Segoe UI",system-ui,sans-serif;--body:"Avenir Next","Segoe UI",system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+[data-theme=violet]{--bg:#0d0a16;--panel:#171226;--line:#372d52;--ink:#f0ecf8;--mute:#a79fbd;--a:#3fb6d0;--b:#a06be0;--glow:#1d1433}
+[data-theme=cold]{--bg:#0b1114;--panel:#121b20;--line:#2f414a;--ink:#e6eff0;--mute:#93a7ad;--a:#2aa897;--b:#9c63a6;--glow:#12262a}
+*{box-sizing:border-box;margin:0}
+html{height:100%;overflow:hidden}
+/* clip, not hidden: the map is bigger than the window and must never scroll it */
+body{position:fixed;inset:0;overflow:hidden;overflow:clip}
+body{background:radial-gradient(60vw 50vh at 50% 60%,var(--glow),transparent) var(--bg);color:var(--ink);font-family:var(--body)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--b);outline-offset:4px}
+
+/* 1600 x 900 stage, scaled to the window. The map runs past its edges. */
+#stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0}
+#world{position:absolute;inset:0;transform-origin:0 0}
+#tiles,#cables{position:absolute;left:-2400px;top:-2400px;width:15400px;height:9000px;pointer-events:none}
+#tiles{background-image:linear-gradient(var(--line) 2px,transparent 2px),linear-gradient(90deg,var(--line) 2px,transparent 2px);background-size:400px 400px;opacity:.18}
+.page{position:absolute;width:1600px;height:900px}
+.page>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.page h2{position:absolute;left:80px;top:52px;font:700 58px/1.1 var(--disp);opacity:0;transform:translateY(-14px);transition:.3s}
+.on.page h2{opacity:1;transform:none;transition:.8s var(--ease)}
+.page .sub{position:absolute;left:80px;top:124px;font-size:30px;color:var(--mute);opacity:0;transition:opacity .3s}
+.on.page .sub{opacity:1;transition:opacity .8s .3s}[data-page=map] .page .sub{visibility:hidden}
+.plot{fill:none;stroke:var(--line);stroke-width:4;stroke-dasharray:18 14}
+.tag{position:absolute;left:0;top:-190px;font:700 140px/1 var(--disp);white-space:nowrap;opacity:0;transition:opacity .4s}
+[data-page=map] .tag{opacity:1;transition-delay:.8s}[data-page=map] .page h2{visibility:hidden}
+
+/* SVG vocabulary: a = network and retrieval, b = compute and AI */
+svg text{font-family:var(--body);fill:var(--ink)}
+.t{font-size:36px;font-weight:600}.s{font-size:29px}.h{font-family:var(--disp)!important;font-weight:700;font-size:68px}.mid{text-anchor:middle}.end{text-anchor:end}
+.fp{fill:var(--panel)}.fb{fill:var(--b)}.fa{fill:var(--a)}.fi{fill:var(--ink)}.fg{fill:var(--bg)}.fm{fill:var(--mute)}
+svg text.fm{fill:var(--mute)}svg text.fg{fill:var(--bg)}
+.l,.la,.lb,.li{fill:none;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;stroke:var(--line)}
+.la{stroke:var(--a)}.lb{stroke:var(--b)}.li{stroke:var(--ink)}
+.face{stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+
+/* enter and leave: .on is added on arrival and removed on departure */
+.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s ease-in}
+.on .draw{stroke-dashoffset:0;transition:stroke-dashoffset 1.2s var(--ease) var(--d,0s)}
+.pop{opacity:0;transform:translateY(var(--from,16px));transition:opacity .3s,transform .45s ease-in}
+.on .pop{opacity:1;transform:none;transition:opacity .5s var(--d,0s),transform 1s var(--ease) var(--d,0s)}
+.grow{transform:scaleX(0);transform-box:fill-box;transform-origin:0 50%;transition:transform .3s ease-in}
+.on .grow{transform:none;transition:transform 1.2s var(--ease) var(--d,0s)}
+.pk{opacity:0;transition:opacity .2s}.on .pk{opacity:1;transition:opacity .8s 2s}
+.flight{opacity:0;transform:translate(560px,-220px) rotate(-10deg);transition:transform .6s ease-in,opacity .5s}
+.on .flight{opacity:1;transform:none;transition:none;animation:land 2.2s cubic-bezier(.2,.7,.25,1)}
+@keyframes land{from{opacity:0;transform:translate(-720px,-150px) rotate(5deg)}25%{opacity:1}}
+
+/* slow moving parts, only on the open page */
+.on .wave{animation:wave 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes wave{50%{transform:scaleY(.45)}}
+.ring{opacity:0;transform-box:fill-box;transform-origin:50% 50%}.on .ring{animation:ring 5s 2.4s ease-out infinite}
+@keyframes ring{0%{opacity:0;transform:scale(.8)}25%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
+.flow{stroke-dasharray:40 60}.on .flow{animation:flow 5s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-100}}
+.opt{fill:none;stroke:var(--a);stroke-width:3;stroke-dasharray:8 6}
+/* high availability: both servers run, then B stops for a while */
+.ha-down{opacity:0}.on .ha-up{animation:haup 16s 2s infinite}.on .ha-down{animation:hadown 16s 2s infinite}.on .ha-dim{animation:hadim 16s 2s infinite}
+@keyframes haup{0%,46%,94%,100%{opacity:1}50%,90%{opacity:0}}
+@keyframes hadown{0%,46%,94%,100%{opacity:0}50%,90%{opacity:1}}
+@keyframes hadim{0%,46%,94%,100%{opacity:1}50%,90%{opacity:.25}}
+.on .led{animation:led var(--t,2.6s) var(--s,0s) linear infinite}
+@keyframes led{0%,52%{opacity:1}58%,92%{opacity:.15}98%,100%{opacity:1}}
+
+/* chrome */
+.logo path:not([class]){fill:var(--ink)}
+#logo{position:absolute;left:80px;bottom:26px;transition:opacity .5s}#logo svg{height:62px;display:block}
+[data-page=who] #logo{opacity:0}
+#nav{position:absolute;right:80px;bottom:28px;display:flex;align-items:center;gap:22px;font-size:24px}
+#nav button{padding:11px 26px;border:2px solid var(--line);border-radius:6px;background:var(--bg);transition:border-color .2s,opacity .3s}
+#nav button:hover{border-color:var(--ink)}#nav button:disabled{opacity:.3;cursor:default;border-color:var(--line)}
+#menu-btn{min-width:118px;margin-right:14px}
+#nav #theme{width:44px;height:44px;padding:0;border-radius:50%;background:linear-gradient(90deg,var(--a) 50%,var(--b) 50%)}
+/* page menu: covers the stage and the map around it, below the buttons */
+#menu{position:absolute;inset:0;padding:150px 80px 0;display:grid;grid-template-columns:repeat(5,1fr);gap:28px;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+#menu:not([inert]){opacity:1;visibility:visible;transition:opacity .3s}
+#menu::before{content:"";position:absolute;inset:-2400px;background:var(--bg)}
+#menu>div{position:relative;transform:translateY(30px);transition:transform .6s var(--ease)}
+#menu:not([inert])>div{transform:none}
+#menu h3{font:700 38px/1.2 var(--disp);padding:0 18px 20px}
+#menu button{display:block;width:100%;padding:15px 18px;border-radius:6px;font-size:28px;text-align:left;color:var(--mute);transition:color .2s,background .2s}
+#menu button:hover{color:var(--ink);background:var(--panel)}
+#menu button[aria-current]{color:var(--ink);background:var(--b)}
+#count{min-width:64px;text-align:center;color:var(--mute);font-variant-numeric:tabular-nums}
+
+/* page: who we are */
+#who h2{width:400px}
+.who-id{position:absolute;left:80px;top:320px;width:370px;opacity:0;transform:translateX(-40px);transition:opacity .4s,transform .6s var(--ease)}
+.on .who-id{opacity:1;transform:none;transition-delay:.2s}
+.who-id .logo{width:350px;display:block;margin-left:-4px}
+
+@media (prefers-reduced-motion:reduce){.on .flight,.on .wave,.on .ring,.on .flow,.on .led,.on .ha-up,.on .ha-down,.on .ha-dim{animation:none}.draw,.pop,.grow,.flight,.page h2,.who-id,#menu,#menu>div{transition-duration:.01s!important;transition-delay:0s!important}}
