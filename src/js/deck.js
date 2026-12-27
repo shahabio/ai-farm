@@ -30,7 +30,7 @@
   themes.innerHTML = Object.entries(GROUPS).map(([g, t]) => `<div><h3>${g}</h3>${Object.entries(t).map(([id, n]) => `<button data-id="${id}"><i data-theme="${id}"></i>${n}</button>`).join('')}</div>`).join('');
   const swatches = [...themes.querySelectorAll('button')];
   function theme(id, save) {
-    if (!Object.hasOwn(THEMES, id)) id = 'ink';
+    if (!Object.hasOwn(THEMES, id)) id = 'cold';
     root.dataset.theme = id; themeBtn.title = `Theme: ${THEMES[id]}`; themeBtn.setAttribute('aria-label', themeBtn.title + '. Change theme');
     swatches.forEach(b => b.dataset.id === id ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
     if (save) try { localStorage.setItem('fartech-theme', id); } catch {}
