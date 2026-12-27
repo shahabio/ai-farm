@@ -55,21 +55,14 @@
     pop(`<path class="l" d="M1040,225 V390 H1480"/><path class="la" style="stroke-width:8" d="M1056,360 C1110,350 1140,290 1190,310 S1250,330 1280,290"/><path class="lb" style="stroke-width:8;stroke-dasharray:4 20" d="M1296,280 C1350,250 1390,270 1460,232"/>`, .5) + pop(lab(1260, 446, 'Forecasts demand'), .7) +
     pop(`<path class="face fb" d="M1136,510 h248 a16,16 0 0 1 16,16 v76 a16,16 0 0 1 -16,16 h-170 l-40,34 v-34 h-38 a16,16 0 0 1 -16,-16 v-76 a16,16 0 0 1 16,-16 Z"/><path style="fill:none;stroke:var(--bg);stroke-width:10;stroke-linecap:round" d="M1156,548 h200 M1156,582 h120"/>`, .8) + pop(lab(1260, 700, 'Answers questions'), 1));
 
-  /* Contact center: the caller's voice moves */
-  const human = (x, y) => `<path class="face fp" d="M${x - 100},${y + 190} C${x - 100},${y + 62} ${x + 100},${y + 62} ${x + 100},${y + 190} Z"/><circle class="face fp" cx="${x}" cy="${y}" r="62"/>`;
-  const bars = [44, 92, 60, 124, 76, 110, 50].map((h, i) => `<rect class="fa wave" style="animation-delay:${(-i * .7).toFixed(1)}s" x="${444 + i * 32}" y="${430 - h / 2}" width="18" height="${h}" rx="9"/>`).join('');
-  page('contact', 'AI contact center', head('AI contact center', 'Zitel processes every call in its own data center, and a person can take over.'),
-    pop(`<rect class="l" style="stroke-dasharray:16 14" x="380" y="290" width="710" height="372" rx="20"/>` + tx(735, 706, 'Zitel data center', 's mid fm'), .1) +
-    pop(arrow(290, 430, 412) + arrow(695, 430, 812) + arrow(1030, 430, 1222) + `<path class="lb" style="stroke-width:6" d="M920,310 C920,185 185,185 185,310 M171,294 L185,310 L199,294"/>` + tx(553, 260, 'Spoken reply', 's mid'), .9) +
-    pop(human(185, 396), .2, -50) + pop(lab(185, 640, 'Customer'), .4) +
-    pop(`<rect class="face fp" x="424" y="340" width="258" height="180" rx="14"/>${bars}`, .35, -50) + pop(lab(553, 592, 'Speech to text', 'Own Persian model'), .55) +
-    pop(stack(920, 544, 94, 3, { top: 'fb', led: 'fb' }), .5, -50) + pop(lab(920, 592, 'Voice agent', 'Qwen'), .7) +
-    pop(human(1335, 396) + `<path class="la" style="stroke-width:10" d="M1267,400 A68,68 0 0 1 1403,400"/><rect class="face fa" x="1254" y="386" width="26" height="48" rx="11"/><rect class="face fa" x="1390" y="386" width="26" height="48" rx="11"/>`, .65, -50) + pop(lab(1335, 640, 'Human agent', 'Gets the transcript'), .85));
-
-  /* AI server: the tuning loop turns around one server */
-  const orbit = 'M330,440 A470,200 0 0 1 1270,440 A470,200 0 0 1 330,440';
-  const stops = [[-1, -1, 'Adapt', 'to Zitel’s data'], [1, -1, 'Compress', 'to fit the GPU'], [1, 1, 'Serve', 'in batches'], [-1, 1, 'Measure', 'after each change']];
-  page('ai-server', 'AI server', head('Zitel AI server', 'Speech recognition, the voice agent and the internal chatbot share one server.'),
-    draw(orbit, 'l', .3, 'stroke-width:6') + dot(orbit, 'fa', 20) + pop(rack(610, 276, 380, [...['Speech recognition', 'Voice agent', 'Internal chatbot'].map(t => ({ h: 58, t, c: 'a', led: 3 })), { h: 96, c: 'b', tile: 'NVIDIA A100' }]), .1, -80) +
-    stops.map(([a, b, s, t], i) => { const x = 800 + a * 332, y = 440 + b * 141, e = a < 0 ? ' end' : ''; return pop(`<circle class="face fg" cx="${x}" cy="${y}" r="20"/>` + tx(x + a * 10, b < 0 ? y - 74 : y + 62, s, 't' + e) + tx(x + a * 10, b < 0 ? y - 34 : y + 102, t, 's' + e), (.6 + i * .2).toFixed(1)); }).join(''));
+  /* AI contact center and AI server share a page: one server takes the call, and its RAG searches the ERP (BSS) */
+  const human = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path class="face fp" d="M-100,190 C-100,62 100,62 100,190 Z"/><circle class="face fp" r="62"/>`;
+  const erp = 'M1020,475 H1120 V600 H1230';
+  page('contact', 'AI contact center and server', head('AI contact center and AI server', 'One server in Zitel’s data center answers calls, runs the chatbot and uses RAG to search the ERP (BSS).'),
+    pop(arrow(320, 330, 566) + `<path class="lb" style="stroke-width:6" d="M566,440 H320 M336,426 L320,440 L336,454"/>` + tx(443, 306, 'Voice', 's mid') + tx(443, 486, 'Spoken reply', 's mid'), .8) +
+    pop(human(190, 322, 1) + '</g>', .1, -50) + pop(lab(190, 566, 'Customer'), .3) +
+    pop(`<path class="l" style="stroke-width:40" d="${erp}"/><path class="la" style="stroke-width:6" d="${erp}"/>` + dot('M1230,600 H1120 V475 H1020', 'fi', 12), .9) +
+    pop(rack(580, 200, 440, [...['Persian speech to text', 'Qwen voice agent', 'Internal chatbot', 'RAG for the ERP (BSS)'].map(t => ({ h: 66, t, c: 'a', led: 3 })), { h: 96, c: 'b', tile: 'NVIDIA A100' }]), .2, -80) + pop(lab(800, 688, 'AI server', 'Adapt, compress, serve, measure'), .5) +
+    pop(arrow(1036, 300, 1216), .9) + pop(human(1340, 262, .78) + `<path class="la" style="stroke-width:10" d="M-68,4 A68,68 0 0 1 68,4"/><rect class="face fa" x="-81" y="-10" width="26" height="48" rx="11"/><rect class="face fa" x="55" y="-10" width="26" height="48" rx="11"/></g>`, .6, -50) + pop(lab(1340, 456, 'Human agent'), .8) +
+    pop(stack(1340, 688, 110, 2, { top: 'fa' }), .7, -60) + pop(lab(1340, 736, 'ERP (BSS)'), .9));
 })();
