@@ -5,12 +5,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FarTech: AI farm proposal</title>
 <style>
-/* themes: --a is network and data, --b is AI and GPUs. Ink and orchid is the default. */
-:root{--bg:#0a1020;--panel:#121b30;--line:#2c3b59;--ink:#e8eef8;--mute:#95a3bd;--a:#8cc4ea;--b:#a153b3;--glow:#15233f;--disp:"DIN Alternate","Avenir Next","Segoe UI",system-ui,sans-serif;--body:"Avenir Next","Segoe UI",system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+/* themes: --a is network and data, --b is AI and GPUs. Cold aisle is the default. */
+:root{--bg:#0b1114;--panel:#121b20;--line:#2f414a;--ink:#e6eff0;--mute:#93a7ad;--a:#2aa897;--b:#9c63a6;--glow:#12262a;--disp:"DIN Alternate","Avenir Next","Segoe UI",system-ui,sans-serif;--body:"Avenir Next","Segoe UI",system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
 [data-theme=violet]{--bg:#0d0a16;--panel:#171226;--line:#372d52;--ink:#f0ecf8;--mute:#a79fbd;--a:#3fb6d0;--b:#a06be0;--glow:#1d1433}
 [data-theme=aubergine]{--bg:#1f0b21;--panel:#2f1332;--line:#5a2f5e;--ink:#f9f4f9;--mute:#bda6bf;--a:#36c5f0;--b:#b862c6;--glow:#35143a}
 [data-theme=slack]{--bg:#1a1d21;--panel:#24282d;--line:#43484f;--ink:#f0f0f1;--mute:#a3a6ab;--a:#2eb67d;--b:#a05cb5;--glow:#23282e}
 [data-theme=cold]{--bg:#0b1114;--panel:#121b20;--line:#2f414a;--ink:#e6eff0;--mute:#93a7ad;--a:#2aa897;--b:#9c63a6;--glow:#12262a}
+[data-theme=ink]{--bg:#0a1020;--panel:#121b30;--line:#2c3b59;--ink:#e8eef8;--mute:#95a3bd;--a:#8cc4ea;--b:#a153b3;--glow:#15233f}
+[data-theme=cold-yellow]{--bg:#0b1114;--panel:#121b20;--line:#2f414a;--ink:#e6eff0;--mute:#93a7ad;--a:#2aa897;--b:#d08327;--glow:#12262a}
+[data-theme=ink-yellow]{--bg:#0a1020;--panel:#121b30;--line:#2c3b59;--ink:#e8eef8;--mute:#95a3bd;--a:#8cc4ea;--b:#d08327;--glow:#15233f}
+[data-theme=midnight]{--bg:#0a0f2c;--panel:#141b45;--line:#33407a;--ink:#eceffc;--mute:#9ea8d2;--a:#7b8cf2;--b:#d08327;--glow:#17205a}
+[data-theme=graphite]{--bg:#121314;--panel:#1d1f21;--line:#3c4045;--ink:#f1f2f3;--mute:#a2a7ad;--a:#4f97cf;--b:#d08327;--glow:#1f2225}
+[data-theme=sea]{--bg:#04171c;--panel:#0b262e;--line:#1f4a56;--ink:#e6f4f6;--mute:#8fb0b8;--a:#1fa9c4;--b:#d08327;--glow:#0a3039}
+[data-theme=espresso]{--bg:#18110d;--panel:#261c16;--line:#4d3b30;--ink:#f7efe8;--mute:#b8a598;--a:#4a9fd0;--b:#d08327;--glow:#2c1f17}
+[data-theme=coral]{--bg:#0f1418;--panel:#182026;--line:#36444d;--ink:#eef2f3;--mute:#9caab1;--a:#2aa79b;--b:#e2635c;--glow:#1a262c}
+[data-theme=green]{--bg:#0c110d;--panel:#161d17;--line:#344036;--ink:#eef3ee;--mute:#9faca1;--a:#5b8def;--b:#6da524;--glow:#18231a}
+[data-theme=blue]{--bg:#080f1d;--panel:#111b2f;--line:#2a3b5c;--ink:#e9f0fa;--mute:#93a5c1;--a:#2fae84;--b:#3f7fe8;--glow:#12213f}
+[data-theme=pink]{--bg:#0d0f17;--panel:#181b27;--line:#393e54;--ink:#f2f2f7;--mute:#a4a8ba;--a:#2aa7c9;--b:#d94f93;--glow:#1c2033}
+[data-theme=red]{--bg:#141213;--panel:#201d1e;--line:#443e40;--ink:#f4f1f1;--mute:#aea6a8;--a:#5f9bd1;--b:#d9484c;--glow:#272223}
+[data-theme=orange]{--bg:#0a1220;--panel:#131d30;--line:#2f405e;--ink:#ebf0f8;--mute:#98a6bf;--a:#4a90e0;--b:#e0692e;--glow:#162642}
 *{box-sizing:border-box;margin:0}
 html{height:100%;overflow:hidden}
 /* clip, not hidden: the map is bigger than the window and must never scroll it */
@@ -89,7 +102,15 @@ svg text.fm{fill:var(--mute)}svg text.fg{fill:var(--bg)}
 #menu h3{font:700 38px/1.2 var(--disp);padding:0 18px 20px}
 #menu button{display:block;width:100%;padding:15px 18px;border-radius:6px;font-size:28px;text-align:left;color:var(--mute);transition:color .2s,background .2s}
 #menu button:hover{color:var(--ink);background:var(--panel)}
-#menu button[aria-current]{color:var(--ink);background:var(--b)}
+#menu button[aria-current]{color:var(--ink);background:var(--panel);box-shadow:inset 6px 0 var(--b)}
+/* theme list: opens above the theme button. Each dot carries its own data-theme, so it shows that theme's colors. */
+#themes{position:absolute;right:80px;bottom:104px;width:1120px;padding:28px 24px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border:2px solid var(--line);border-radius:12px;background:var(--bg);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .25s,transform .4s var(--ease),visibility 0s .25s}
+#themes:not([inert]){opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .4s var(--ease)}
+#themes h3{font:700 30px/1.2 var(--disp);padding:0 16px 14px}
+#themes button{display:flex;align-items:center;gap:18px;width:100%;padding:11px 16px;border-radius:6px;font-size:26px;text-align:left;color:var(--mute);transition:color .2s,background .2s}
+#themes button:hover{color:var(--ink);background:var(--panel)}
+#themes button[aria-current]{color:var(--ink);background:var(--panel);box-shadow:inset 6px 0 var(--b)}
+#themes i{flex:none;width:38px;height:38px;border-radius:50%;border:6px solid var(--bg);outline:2px solid var(--line);background:linear-gradient(90deg,var(--a) 50%,var(--b) 50%)}
 #count{min-width:64px;text-align:center;color:var(--mute);font-variant-numeric:tabular-nums}
 
 /* page: who we are */
@@ -98,7 +119,7 @@ svg text.fm{fill:var(--mute)}svg text.fg{fill:var(--bg)}
 .on .who-id{opacity:1;transform:none;transition-delay:.2s}
 .who-id .logo{width:350px;display:block;margin-left:-4px}
 
-@media (prefers-reduced-motion:reduce){.on .flight,.on .wave,.on .ring,.on .flow,.on .led,.on .ha-up,.on .ha-down,.on .ha-dim{animation:none}.draw,.pop,.grow,.flight,.page h2,.who-id,#menu,#menu>div{transition-duration:.01s!important;transition-delay:0s!important}}
+@media (prefers-reduced-motion:reduce){.on .flight,.on .wave,.on .ring,.on .flow,.on .led,.on .ha-up,.on .ha-down,.on .ha-dim{animation:none}.draw,.pop,.grow,.flight,.page h2,.who-id,#menu,#menu>div,#themes{transition-duration:.01s!important;transition-delay:0s!important}}
 </style>
 </head>
 <body>
@@ -106,12 +127,13 @@ svg text.fm{fill:var(--mute)}svg text.fg{fill:var(--bg)}
   <div id="world"><div id="tiles"></div><svg id="cables" viewBox="-2400 -2400 15400 9000"></svg></div>
   <nav id="menu" aria-label="Pages" inert></nav>
   <div id="logo"></div>
-  <div id="nav"><button id="theme"></button><button id="menu-btn" aria-controls="menu" aria-expanded="false">Menu</button><button id="prev">Previous</button><span id="count"></span><button id="next">Next</button></div>
+  <div id="themes" role="group" aria-label="Themes" inert></div>
+  <div id="nav"><button id="theme" aria-controls="themes" aria-expanded="false"></button><button id="menu-btn" aria-controls="menu" aria-expanded="false">Menu</button><button id="prev">Previous</button><span id="count"></span><button id="next">Next</button></div>
 </div>
 <script>
-/* Generated from assets/fartech-logo.svg. Black paths take the theme ink color. */
+/* Generated from assets/fartech-logo.svg. Black paths take the theme ink color, purple ones its --b color. */
 const PAGES = [];
-const LOGO = `<svg class="logo" viewBox="36 144 353 137" role="img" aria-label="FarTech"> <g> <path d="M239.26,181.01v3.95h-22.58v60.34h-4.63v-60.34h-22.72v-3.95H239.26z"/> <path d="M250.46,241.44v-26.81h22.4c-0.02-0.5-0.02-0.99-0.02-1.5c0-0.77,0.02-1.53,0.05-2.28h-22.43v-25.99h33.93 c1.59-1.45,3.33-2.74,5.19-3.86h-43.81v64.29h43.12c-1.8-1.12-3.48-2.41-5-3.86H250.46z"/> <path d="M329.76,234.02c0.3,0,0.55,0.1,0.76,0.31l1.78,1.91c-1.3,1.39-2.73,2.64-4.27,3.75c-1.54,1.11-3.22,2.06-5.04,2.84 c-1.82,0.79-3.82,1.39-6,1.82c-2.18,0.43-4.57,0.64-7.18,0.64c-4.35,0-8.35-0.76-11.97-2.29c-3.63-1.53-6.74-3.69-9.33-6.49 c-2.59-2.8-4.61-6.18-6.06-10.15c-1.45-3.97-2.18-8.38-2.18-13.24c0-4.77,0.75-9.12,2.24-13.06c1.5-3.94,3.6-7.32,6.31-10.15 c2.71-2.83,5.95-5.02,9.73-6.58s7.95-2.33,12.51-2.33c2.28,0,4.37,0.17,6.26,0.51c1.9,0.34,3.67,0.83,5.31,1.47 c1.64,0.64,3.19,1.43,4.64,2.38c1.45,0.95,2.87,2.04,4.27,3.29l-1.38,2c-0.24,0.36-0.61,0.53-1.11,0.53 c-0.27,0-0.61-0.16-1.02-0.47c-0.42-0.31-0.94-0.7-1.58-1.16c-0.64-0.46-1.41-0.96-2.31-1.51c-0.9-0.55-1.98-1.05-3.22-1.51 c-1.24-0.46-2.68-0.84-4.31-1.15c-1.63-0.31-3.48-0.47-5.55-0.47c-3.82,0-7.33,0.66-10.53,1.98c-3.2,1.32-5.95,3.2-8.26,5.64 s-4.11,5.41-5.4,8.89c-1.29,3.48-1.93,7.38-1.93,11.71c0,4.44,0.64,8.41,1.91,11.91c1.27,3.5,3.04,6.45,5.29,8.86 c2.25,2.41,4.91,4.27,7.98,5.55c3.07,1.29,6.39,1.93,9.97,1.93c2.25,0,4.26-0.15,6.02-0.44c1.76-0.3,3.38-0.74,4.87-1.33 c1.48-0.59,2.86-1.32,4.13-2.18c1.27-0.86,2.53-1.87,3.78-3.02c0.15-0.12,0.29-0.21,0.42-0.29 C329.43,234.06,329.58,234.02,329.76,234.02z"/> <path d="M387.17,245.3h-4.68V214.5h-40.26v30.81h-4.68v-64.29h4.68V211h40.26v-29.99h4.68V245.3z"/> <g> <path d="M75.64,219.85H53.29v25.45H38.02v-65.41h42.11v11.67H53.29v16.57h22.36V219.85z M193.74,245.3H180 c-2.54,0-4.37-0.96-5.48-2.87l-10.86-18.99c-0.48-0.84-1.04-1.44-1.68-1.8c-0.64-0.36-1.55-0.54-2.72-0.54h-3.86v24.2h-15.17 v-65.41h21.28c4.73,0,8.76,0.49,12.1,1.46c3.34,0.97,6.06,2.33,8.17,4.06c2.11,1.74,3.64,3.79,4.6,6.15 c0.96,2.36,1.44,4.94,1.44,7.72c0,2.13-0.28,4.13-0.85,6.02c-0.57,1.89-1.41,3.63-2.54,5.23c-1.12,1.6-2.5,3.03-4.13,4.29 c-1.63,1.26-3.51,2.29-5.63,3.1c1.02,0.51,1.97,1.14,2.85,1.89c0.88,0.75,1.65,1.66,2.31,2.74L193.74,245.3z M173,200.41 c0-2.87-0.94-5.12-2.81-6.73c-1.87-1.62-4.77-2.42-8.69-2.42h-6.11v19.39h6.11c2.07,0,3.82-0.26,5.28-0.79 c1.45-0.52,2.64-1.25,3.57-2.18c0.93-0.93,1.6-2.01,2.02-3.26C172.79,203.19,173,201.85,173,200.41z M111.23,179.89l25.32,65.41 h-11.76c-1.32,0-2.4-0.31-3.26-0.92c-0.85-0.61-1.44-1.4-1.77-2.36l-3.86-11.4H91.03l-3.86,11.4c-0.3,0.84-0.88,1.59-1.75,2.27 c-0.87,0.67-1.93,1.01-3.19,1.01H70.37l25.32-65.41H111.23z M112.39,220.3l-6.02-17.91c-0.39-1.14-0.85-2.48-1.37-4.02 c-0.52-1.54-1.04-3.21-1.55-5.01c-0.48,1.83-0.97,3.52-1.48,5.07c-0.51,1.56-0.99,2.9-1.44,4.04l-6.02,17.82H112.39z"/> <path d="M75.64,219.85H53.29v25.45H38.02v-65.41h42.11v11.67H53.29v16.57h22.36V219.85z M193.74,245.3H180 c-2.54,0-4.37-0.96-5.48-2.87l-10.86-18.99c-0.48-0.84-1.04-1.44-1.68-1.8c-0.64-0.36-1.55-0.54-2.72-0.54h-3.86v24.2h-15.17 v-65.41h21.28c4.73,0,8.76,0.49,12.1,1.46c3.34,0.97,6.06,2.33,8.17,4.06c2.11,1.74,3.64,3.79,4.6,6.15 c0.96,2.36,1.44,4.94,1.44,7.72c0,2.13-0.28,4.13-0.85,6.02c-0.57,1.89-1.41,3.63-2.54,5.23c-1.12,1.6-2.5,3.03-4.13,4.29 c-1.63,1.26-3.51,2.29-5.63,3.1c1.02,0.51,1.97,1.14,2.85,1.89c0.88,0.75,1.65,1.66,2.31,2.74L193.74,245.3z M173,200.41 c0-2.87-0.94-5.12-2.81-6.73c-1.87-1.62-4.77-2.42-8.69-2.42h-6.11v19.39h6.11c2.07,0,3.82-0.26,5.28-0.79 c1.45-0.52,2.64-1.25,3.57-2.18c0.93-0.93,1.6-2.01,2.02-3.26C172.79,203.19,173,201.85,173,200.41z M111.23,179.89l25.32,65.41 h-11.76c-1.32,0-2.4-0.31-3.26-0.92c-0.85-0.61-1.44-1.4-1.77-2.36l-3.86-11.4H91.03l-3.86,11.4c-0.3,0.84-0.88,1.59-1.75,2.27 c-0.87,0.67-1.93,1.01-3.19,1.01H70.37l25.32-65.41H111.23z M112.39,220.3l-6.02-17.91c-0.39-1.14-0.85-2.48-1.37-4.02 c-0.52-1.54-1.04-3.21-1.55-5.01c-0.48,1.83-0.97,3.52-1.48,5.07c-0.51,1.56-0.99,2.9-1.44,4.04l-6.02,17.82H112.39z"/> <path d="M75.64,219.85H53.29v25.45H38.02v-65.41h42.11v11.67H53.29v16.57h22.36V219.85z M193.74,245.3H180 c-2.54,0-4.37-0.96-5.48-2.87l-10.86-18.99c-0.48-0.84-1.04-1.44-1.68-1.8c-0.64-0.36-1.55-0.54-2.72-0.54h-3.86v24.2h-15.17 v-65.41h21.28c4.73,0,8.76,0.49,12.1,1.46c3.34,0.97,6.06,2.33,8.17,4.06c2.11,1.74,3.64,3.79,4.6,6.15 c0.96,2.36,1.44,4.94,1.44,7.72c0,2.13-0.28,4.13-0.85,6.02c-0.57,1.89-1.41,3.63-2.54,5.23c-1.12,1.6-2.5,3.03-4.13,4.29 c-1.63,1.26-3.51,2.29-5.63,3.1c1.02,0.51,1.97,1.14,2.85,1.89c0.88,0.75,1.65,1.66,2.31,2.74L193.74,245.3z M173,200.41 c0-2.87-0.94-5.12-2.81-6.73c-1.87-1.62-4.77-2.42-8.69-2.42h-6.11v19.39h6.11c2.07,0,3.82-0.26,5.28-0.79 c1.45-0.52,2.64-1.25,3.57-2.18c0.93-0.93,1.6-2.01,2.02-3.26C172.79,203.19,173,201.85,173,200.41z M111.23,179.89l25.32,65.41 h-11.76c-1.32,0-2.4-0.31-3.26-0.92c-0.85-0.61-1.44-1.4-1.77-2.36l-3.86-11.4H91.03l-3.86,11.4c-0.3,0.84-0.88,1.59-1.75,2.27 c-0.87,0.67-1.93,1.01-3.19,1.01H70.37l25.32-65.41H111.23z M112.39,220.3l-6.02-17.91c-0.39-1.14-0.85-2.48-1.37-4.02 c-0.52-1.54-1.04-3.21-1.55-5.01c-0.48,1.83-0.97,3.52-1.48,5.07c-0.51,1.56-0.99,2.9-1.44,4.04l-6.02,17.82H112.39z"/> <linearGradient id="LOGOGRAD" gradientUnits="userSpaceOnUse" x1="115.8826" y1="209.312" x2="115.8826" y2="245.4746"> <stop offset="0" style="stop-color:#9C63A6"/> <stop offset="1" style="stop-color:#713271"/> </linearGradient> <path class="st0" fill="url(#LOGOGRAD)" d="M75.64,219.85H53.29v25.45H38.02v-65.41h42.11v11.67H53.29v16.57h22.36V219.85z M193.74,245.3H180 c-2.54,0-4.37-0.96-5.48-2.87l-10.86-18.99c-0.48-0.84-1.04-1.44-1.68-1.8c-0.64-0.36-1.55-0.54-2.72-0.54h-3.86v24.2h-15.17 v-65.41h21.28c4.73,0,8.76,0.49,12.1,1.46c3.34,0.97,6.06,2.33,8.17,4.06c2.11,1.74,3.64,3.79,4.6,6.15 c0.96,2.36,1.44,4.94,1.44,7.72c0,2.13-0.28,4.13-0.85,6.02c-0.57,1.89-1.41,3.63-2.54,5.23c-1.12,1.6-2.5,3.03-4.13,4.29 c-1.63,1.26-3.51,2.29-5.63,3.1c1.02,0.51,1.97,1.14,2.85,1.89c0.88,0.75,1.65,1.66,2.31,2.74L193.74,245.3z M173,200.41 c0-2.87-0.94-5.12-2.81-6.73c-1.87-1.62-4.77-2.42-8.69-2.42h-6.11v19.39h6.11c2.07,0,3.82-0.26,5.28-0.79 c1.45-0.52,2.64-1.25,3.57-2.18c0.93-0.93,1.6-2.01,2.02-3.26C172.79,203.19,173,201.85,173,200.41z M111.23,179.89l25.32,65.41 h-11.76c-1.32,0-2.4-0.31-3.26-0.92c-0.85-0.61-1.44-1.4-1.77-2.36l-3.86-11.4H91.03l-3.86,11.4c-0.3,0.84-0.88,1.59-1.75,2.27 c-0.87,0.67-1.93,1.01-3.19,1.01H70.37l25.32-65.41H111.23z M112.39,220.3l-6.02-17.91c-0.39-1.14-0.85-2.48-1.37-4.02 c-0.52-1.54-1.04-3.21-1.55-5.01c-0.48,1.83-0.97,3.52-1.48,5.07c-0.51,1.56-0.99,2.9-1.44,4.04l-6.02,17.82H112.39z"/> </g> <g> <path d="M118.68,161.73c1.74-1.78,3.55-3.5,5.45-5.13c1.91-1.61,3.92-3.12,6.02-4.5c4.21-2.73,8.92-4.93,14.06-5.66 c2.56-0.35,5.22-0.32,7.8,0.28c2.58,0.58,5.04,1.74,7.18,3.33c2.15,1.58,3.93,3.63,5.32,5.88c1.39,2.25,2.41,4.68,3.16,7.17 c0.77,2.49,1.23,5.04,1.52,7.59c0.31,2.56,0.36,5.12,0.33,7.67c-0.11,5.1-0.71,10.16-1.68,15.13c-1.94,9.95-5.29,19.54-9.38,28.74 c-4.19,9.17-9.19,17.97-15.1,26.15c-2.99,4.07-6.17,8-9.65,11.68c-3.46,3.69-7.2,7.14-11.3,10.17c-4.08,3.02-8.54,5.68-13.45,7.32 c-2.45,0.81-5.02,1.36-7.63,1.5c-2.61,0.13-5.26-0.17-7.75-1.01c-2.49-0.84-4.76-2.24-6.69-3.97c-1.9-1.77-3.44-3.88-4.58-6.15 c-2.29-4.57-3.15-9.62-3.35-14.58c0.3,2.47,0.77,4.92,1.48,7.29c0.7,2.37,1.6,4.67,2.85,6.76c1.25,2.09,2.78,3.99,4.62,5.51 c1.86,1.48,3.99,2.63,6.26,3.26c4.56,1.32,9.48,0.63,13.92-1.08c4.47-1.71,8.63-4.3,12.43-7.33c7.6-6.1,14.13-13.55,19.76-21.57 c5.65-8.02,10.51-16.63,14.54-25.59c4.05-8.94,7.32-18.27,9.32-27.85c1.03-4.78,1.7-9.63,1.89-14.48 c0.08-2.42,0.06-4.85-0.16-7.24c-0.19-2.4-0.55-4.78-1.18-7.07c-1.21-4.58-3.47-8.92-7.08-11.84c-3.58-2.98-8.41-4.23-13.16-3.73 c-4.78,0.4-9.43,2.27-13.71,4.67C126.42,155.46,122.44,158.47,118.68,161.73z"/> <path d="M111.8,177.16c3.58-5.23,7.66-10.17,12.38-14.48c4.71-4.29,10.04-8.14,16.31-10.19c3.12-0.97,6.55-1.41,9.87-0.63 c3.3,0.78,6.29,2.85,8.15,5.59c0.96,1.36,1.72,2.82,2.31,4.34c0.56,1.53,0.98,3.09,1.29,4.67c0.53,3.17,0.71,6.36,0.52,9.53 c-0.26-3.16-0.64-6.3-1.48-9.31c-0.81-3-2.02-5.91-3.89-8.29c-1.84-2.38-4.43-4.09-7.32-4.68c-2.89-0.62-5.96-0.24-8.85,0.69 c-2.91,0.9-5.69,2.31-8.32,3.94c-2.65,1.62-5.14,3.52-7.56,5.51C120.4,167.88,115.98,172.41,111.8,177.16z"/> <path d="M133.79,249.29c-2.88,4.28-6.2,8.28-9.92,11.9c-3.71,3.63-7.86,6.88-12.53,9.33c-2.36,1.18-4.84,2.18-7.47,2.71 c-2.62,0.52-5.41,0.61-8.04-0.17c-2.63-0.73-4.98-2.33-6.64-4.4c-1.68-2.07-2.75-4.51-3.38-7.01c1.05,2.35,2.34,4.59,4.11,6.35 c1.73,1.79,3.95,3.02,6.31,3.55c2.37,0.52,4.85,0.41,7.25-0.17c2.4-0.54,4.73-1.49,6.95-2.64c4.46-2.3,8.54-5.37,12.39-8.7 C126.67,256.71,130.26,253.05,133.79,249.29z"/> <circle class="st1" fill="#9C63A6" cx="122.38" cy="261.03" r="3.16"/> <circle class="st1" fill="#9C63A6" cx="129.48" cy="159.93" r="3.16"/> </g> </g> </svg>`;
+const LOGO = `<svg class="logo" viewBox="36 144 353 137" role="img" aria-label="FarTech"> <g> <path d="M239.26,181.01v3.95h-22.58v60.34h-4.63v-60.34h-22.72v-3.95H239.26z"/> <path d="M250.46,241.44v-26.81h22.4c-0.02-0.5-0.02-0.99-0.02-1.5c0-0.77,0.02-1.53,0.05-2.28h-22.43v-25.99h33.93 c1.59-1.45,3.33-2.74,5.19-3.86h-43.81v64.29h43.12c-1.8-1.12-3.48-2.41-5-3.86H250.46z"/> <path d="M329.76,234.02c0.3,0,0.55,0.1,0.76,0.31l1.78,1.91c-1.3,1.39-2.73,2.64-4.27,3.75c-1.54,1.11-3.22,2.06-5.04,2.84 c-1.82,0.79-3.82,1.39-6,1.82c-2.18,0.43-4.57,0.64-7.18,0.64c-4.35,0-8.35-0.76-11.97-2.29c-3.63-1.53-6.74-3.69-9.33-6.49 c-2.59-2.8-4.61-6.18-6.06-10.15c-1.45-3.97-2.18-8.38-2.18-13.24c0-4.77,0.75-9.12,2.24-13.06c1.5-3.94,3.6-7.32,6.31-10.15 c2.71-2.83,5.95-5.02,9.73-6.58s7.95-2.33,12.51-2.33c2.28,0,4.37,0.17,6.26,0.51c1.9,0.34,3.67,0.83,5.31,1.47 c1.64,0.64,3.19,1.43,4.64,2.38c1.45,0.95,2.87,2.04,4.27,3.29l-1.38,2c-0.24,0.36-0.61,0.53-1.11,0.53 c-0.27,0-0.61-0.16-1.02-0.47c-0.42-0.31-0.94-0.7-1.58-1.16c-0.64-0.46-1.41-0.96-2.31-1.51c-0.9-0.55-1.98-1.05-3.22-1.51 c-1.24-0.46-2.68-0.84-4.31-1.15c-1.63-0.31-3.48-0.47-5.55-0.47c-3.82,0-7.33,0.66-10.53,1.98c-3.2,1.32-5.95,3.2-8.26,5.64 s-4.11,5.41-5.4,8.89c-1.29,3.48-1.93,7.38-1.93,11.71c0,4.44,0.64,8.41,1.91,11.91c1.27,3.5,3.04,6.45,5.29,8.86 c2.25,2.41,4.91,4.27,7.98,5.55c3.07,1.29,6.39,1.93,9.97,1.93c2.25,0,4.26-0.15,6.02-0.44c1.76-0.3,3.38-0.74,4.87-1.33 c1.48-0.59,2.86-1.32,4.13-2.18c1.27-0.86,2.53-1.87,3.78-3.02c0.15-0.12,0.29-0.21,0.42-0.29 C329.43,234.06,329.58,234.02,329.76,234.02z"/> <path d="M387.17,245.3h-4.68V214.5h-40.26v30.81h-4.68v-64.29h4.68V211h40.26v-29.99h4.68V245.3z"/> <g> <path d="M75.64,219.85H53.29v25.45H38.02v-65.41h42.11v11.67H53.29v16.57h22.36V219.85z M193.74,245.3H180 c-2.54,0-4.37-0.96-5.48-2.87l-10.86-18.99c-0.48-0.84-1.04-1.44-1.68-1.8c-0.64-0.36-1.55-0.54-2.72-0.54h-3.86v24.2h-15.17 v-65.41h21.28c4.73,0,8.76,0.49,12.1,1.46c3.34,0.97,6.06,2.33,8.17,4.06c2.11,1.74,3.64,3.79,4.6,6.15 c0.96,2.36,1.44,4.94,1.44,7.72c0,2.13-0.28,4.13-0.85,6.02c-0.57,1.89-1.41,3.63-2.54,5.23c-1.12,1.6-2.5,3.03-4.13,4.29 c-1.63,1.26-3.51,2.29-5.63,3.1c1.02,0.51,1.97,1.14,2.85,1.89c0.88,0.75,1.65,1.66,2.31,2.74L193.74,245.3z M173,200.41 c0-2.87-0.94-5.12-2.81-6.73c-1.87-1.62-4.77-2.42-8.69-2.42h-6.11v19.39h6.11c2.07,0,3.82-0.26,5.28-0.79 c1.45-0.52,2.64-1.25,3.57-2.18c0.93-0.93,1.6-2.01,2.02-3.26C172.79,203.19,173,201.85,173,200.41z M111.23,179.89l25.32,65.41 h-11.76c-1.32,0-2.4-0.31-3.26-0.92c-0.85-0.61-1.44-1.4-1.77-2.36l-3.86-11.4H91.03l-3.86,11.4c-0.3,0.84-0.88,1.59-1.75,2.27 c-0.87,0.67-1.93,1.01-3.19,1.01H70.37l25.32-65.41H111.23z M112.39,220.3l-6.02-17.91c-0.39-1.14-0.85-2.48-1.37-4.02 c-0.52-1.54-1.04-3.21-1.55-5.01c-0.48,1.83-0.97,3.52-1.48,5.07c-0.51,1.56-0.99,2.9-1.44,4.04l-6.02,17.82H112.39z"/> <path d="M75.64,219.85H53.29v25.45H38.02v-65.41h42.11v11.67H53.29v16.57h22.36V219.85z M193.74,245.3H180 c-2.54,0-4.37-0.96-5.48-2.87l-10.86-18.99c-0.48-0.84-1.04-1.44-1.68-1.8c-0.64-0.36-1.55-0.54-2.72-0.54h-3.86v24.2h-15.17 v-65.41h21.28c4.73,0,8.76,0.49,12.1,1.46c3.34,0.97,6.06,2.33,8.17,4.06c2.11,1.74,3.64,3.79,4.6,6.15 c0.96,2.36,1.44,4.94,1.44,7.72c0,2.13-0.28,4.13-0.85,6.02c-0.57,1.89-1.41,3.63-2.54,5.23c-1.12,1.6-2.5,3.03-4.13,4.29 c-1.63,1.26-3.51,2.29-5.63,3.1c1.02,0.51,1.97,1.14,2.85,1.89c0.88,0.75,1.65,1.66,2.31,2.74L193.74,245.3z M173,200.41 c0-2.87-0.94-5.12-2.81-6.73c-1.87-1.62-4.77-2.42-8.69-2.42h-6.11v19.39h6.11c2.07,0,3.82-0.26,5.28-0.79 c1.45-0.52,2.64-1.25,3.57-2.18c0.93-0.93,1.6-2.01,2.02-3.26C172.79,203.19,173,201.85,173,200.41z M111.23,179.89l25.32,65.41 h-11.76c-1.32,0-2.4-0.31-3.26-0.92c-0.85-0.61-1.44-1.4-1.77-2.36l-3.86-11.4H91.03l-3.86,11.4c-0.3,0.84-0.88,1.59-1.75,2.27 c-0.87,0.67-1.93,1.01-3.19,1.01H70.37l25.32-65.41H111.23z M112.39,220.3l-6.02-17.91c-0.39-1.14-0.85-2.48-1.37-4.02 c-0.52-1.54-1.04-3.21-1.55-5.01c-0.48,1.83-0.97,3.52-1.48,5.07c-0.51,1.56-0.99,2.9-1.44,4.04l-6.02,17.82H112.39z"/> <path d="M75.64,219.85H53.29v25.45H38.02v-65.41h42.11v11.67H53.29v16.57h22.36V219.85z M193.74,245.3H180 c-2.54,0-4.37-0.96-5.48-2.87l-10.86-18.99c-0.48-0.84-1.04-1.44-1.68-1.8c-0.64-0.36-1.55-0.54-2.72-0.54h-3.86v24.2h-15.17 v-65.41h21.28c4.73,0,8.76,0.49,12.1,1.46c3.34,0.97,6.06,2.33,8.17,4.06c2.11,1.74,3.64,3.79,4.6,6.15 c0.96,2.36,1.44,4.94,1.44,7.72c0,2.13-0.28,4.13-0.85,6.02c-0.57,1.89-1.41,3.63-2.54,5.23c-1.12,1.6-2.5,3.03-4.13,4.29 c-1.63,1.26-3.51,2.29-5.63,3.1c1.02,0.51,1.97,1.14,2.85,1.89c0.88,0.75,1.65,1.66,2.31,2.74L193.74,245.3z M173,200.41 c0-2.87-0.94-5.12-2.81-6.73c-1.87-1.62-4.77-2.42-8.69-2.42h-6.11v19.39h6.11c2.07,0,3.82-0.26,5.28-0.79 c1.45-0.52,2.64-1.25,3.57-2.18c0.93-0.93,1.6-2.01,2.02-3.26C172.79,203.19,173,201.85,173,200.41z M111.23,179.89l25.32,65.41 h-11.76c-1.32,0-2.4-0.31-3.26-0.92c-0.85-0.61-1.44-1.4-1.77-2.36l-3.86-11.4H91.03l-3.86,11.4c-0.3,0.84-0.88,1.59-1.75,2.27 c-0.87,0.67-1.93,1.01-3.19,1.01H70.37l25.32-65.41H111.23z M112.39,220.3l-6.02-17.91c-0.39-1.14-0.85-2.48-1.37-4.02 c-0.52-1.54-1.04-3.21-1.55-5.01c-0.48,1.83-0.97,3.52-1.48,5.07c-0.51,1.56-0.99,2.9-1.44,4.04l-6.02,17.82H112.39z"/> <linearGradient id="LOGOGRAD" gradientUnits="userSpaceOnUse" x1="115.8826" y1="209.312" x2="115.8826" y2="245.4746"> <stop offset="0" style="stop-color:var(--b)"/> <stop offset="1" style="stop-color:color-mix(in srgb,var(--b) 65%,#000)"/> </linearGradient> <path class="st0" fill="url(#LOGOGRAD)" d="M75.64,219.85H53.29v25.45H38.02v-65.41h42.11v11.67H53.29v16.57h22.36V219.85z M193.74,245.3H180 c-2.54,0-4.37-0.96-5.48-2.87l-10.86-18.99c-0.48-0.84-1.04-1.44-1.68-1.8c-0.64-0.36-1.55-0.54-2.72-0.54h-3.86v24.2h-15.17 v-65.41h21.28c4.73,0,8.76,0.49,12.1,1.46c3.34,0.97,6.06,2.33,8.17,4.06c2.11,1.74,3.64,3.79,4.6,6.15 c0.96,2.36,1.44,4.94,1.44,7.72c0,2.13-0.28,4.13-0.85,6.02c-0.57,1.89-1.41,3.63-2.54,5.23c-1.12,1.6-2.5,3.03-4.13,4.29 c-1.63,1.26-3.51,2.29-5.63,3.1c1.02,0.51,1.97,1.14,2.85,1.89c0.88,0.75,1.65,1.66,2.31,2.74L193.74,245.3z M173,200.41 c0-2.87-0.94-5.12-2.81-6.73c-1.87-1.62-4.77-2.42-8.69-2.42h-6.11v19.39h6.11c2.07,0,3.82-0.26,5.28-0.79 c1.45-0.52,2.64-1.25,3.57-2.18c0.93-0.93,1.6-2.01,2.02-3.26C172.79,203.19,173,201.85,173,200.41z M111.23,179.89l25.32,65.41 h-11.76c-1.32,0-2.4-0.31-3.26-0.92c-0.85-0.61-1.44-1.4-1.77-2.36l-3.86-11.4H91.03l-3.86,11.4c-0.3,0.84-0.88,1.59-1.75,2.27 c-0.87,0.67-1.93,1.01-3.19,1.01H70.37l25.32-65.41H111.23z M112.39,220.3l-6.02-17.91c-0.39-1.14-0.85-2.48-1.37-4.02 c-0.52-1.54-1.04-3.21-1.55-5.01c-0.48,1.83-0.97,3.52-1.48,5.07c-0.51,1.56-0.99,2.9-1.44,4.04l-6.02,17.82H112.39z"/> </g> <g> <path d="M118.68,161.73c1.74-1.78,3.55-3.5,5.45-5.13c1.91-1.61,3.92-3.12,6.02-4.5c4.21-2.73,8.92-4.93,14.06-5.66 c2.56-0.35,5.22-0.32,7.8,0.28c2.58,0.58,5.04,1.74,7.18,3.33c2.15,1.58,3.93,3.63,5.32,5.88c1.39,2.25,2.41,4.68,3.16,7.17 c0.77,2.49,1.23,5.04,1.52,7.59c0.31,2.56,0.36,5.12,0.33,7.67c-0.11,5.1-0.71,10.16-1.68,15.13c-1.94,9.95-5.29,19.54-9.38,28.74 c-4.19,9.17-9.19,17.97-15.1,26.15c-2.99,4.07-6.17,8-9.65,11.68c-3.46,3.69-7.2,7.14-11.3,10.17c-4.08,3.02-8.54,5.68-13.45,7.32 c-2.45,0.81-5.02,1.36-7.63,1.5c-2.61,0.13-5.26-0.17-7.75-1.01c-2.49-0.84-4.76-2.24-6.69-3.97c-1.9-1.77-3.44-3.88-4.58-6.15 c-2.29-4.57-3.15-9.62-3.35-14.58c0.3,2.47,0.77,4.92,1.48,7.29c0.7,2.37,1.6,4.67,2.85,6.76c1.25,2.09,2.78,3.99,4.62,5.51 c1.86,1.48,3.99,2.63,6.26,3.26c4.56,1.32,9.48,0.63,13.92-1.08c4.47-1.71,8.63-4.3,12.43-7.33c7.6-6.1,14.13-13.55,19.76-21.57 c5.65-8.02,10.51-16.63,14.54-25.59c4.05-8.94,7.32-18.27,9.32-27.85c1.03-4.78,1.7-9.63,1.89-14.48 c0.08-2.42,0.06-4.85-0.16-7.24c-0.19-2.4-0.55-4.78-1.18-7.07c-1.21-4.58-3.47-8.92-7.08-11.84c-3.58-2.98-8.41-4.23-13.16-3.73 c-4.78,0.4-9.43,2.27-13.71,4.67C126.42,155.46,122.44,158.47,118.68,161.73z"/> <path d="M111.8,177.16c3.58-5.23,7.66-10.17,12.38-14.48c4.71-4.29,10.04-8.14,16.31-10.19c3.12-0.97,6.55-1.41,9.87-0.63 c3.3,0.78,6.29,2.85,8.15,5.59c0.96,1.36,1.72,2.82,2.31,4.34c0.56,1.53,0.98,3.09,1.29,4.67c0.53,3.17,0.71,6.36,0.52,9.53 c-0.26-3.16-0.64-6.3-1.48-9.31c-0.81-3-2.02-5.91-3.89-8.29c-1.84-2.38-4.43-4.09-7.32-4.68c-2.89-0.62-5.96-0.24-8.85,0.69 c-2.91,0.9-5.69,2.31-8.32,3.94c-2.65,1.62-5.14,3.52-7.56,5.51C120.4,167.88,115.98,172.41,111.8,177.16z"/> <path d="M133.79,249.29c-2.88,4.28-6.2,8.28-9.92,11.9c-3.71,3.63-7.86,6.88-12.53,9.33c-2.36,1.18-4.84,2.18-7.47,2.71 c-2.62,0.52-5.41,0.61-8.04-0.17c-2.63-0.73-4.98-2.33-6.64-4.4c-1.68-2.07-2.75-4.51-3.38-7.01c1.05,2.35,2.34,4.59,4.11,6.35 c1.73,1.79,3.95,3.02,6.31,3.55c2.37,0.52,4.85,0.41,7.25-0.17c2.4-0.54,4.73-1.49,6.95-2.64c4.46-2.3,8.54-5.37,12.39-8.7 C126.67,256.71,130.26,253.05,133.79,249.29z"/> <circle class="st1" fill="var(--b)" cx="122.38" cy="261.03" r="3.16"/> <circle class="st1" fill="var(--b)" cx="129.48" cy="159.93" r="3.16"/> </g> </g> </svg>`;
 </script>
 <script>document.getElementById('logo').innerHTML = LOGO;</script>
 <script>
@@ -290,14 +312,14 @@ const KIT = (() => {
     'M6,18 H74 M6,42 H74 M6,66 H44',
     'M4,64 A36,36 0 1 1 76,64 M40,64 L58,34',
   ];
-  const need = (i, name, val, sub) => { const x = 80 + i * 375; return pop(`<path class="la" style="stroke-width:7" transform="translate(${x},560) scale(.8)" d="${icon[i]}"/>` + tx(x + 80, 606, name, 't') + (val ? tx(x, 710, val, 'h') + tx(x, 754, sub) : tx(x, 704, 'Target needed', 't fm')), (.8 + i * .15).toFixed(2)); };
+  const need = (i, name, val, sub) => { const x = 80 + i * 375; return pop(`<path class="la" style="stroke-width:7" transform="translate(${x},560) scale(.8)" d="${icon[i]}"/>` + tx(x + 80, 606, name, 't') + [].concat(val).map((v, j) => tx(x + j * 150, 710, v, 'h') + tx(x + j * 150, 754, [].concat(sub)[j])).join(''), (.8 + i * .15).toFixed(2)); };
   const person = (x, y, k, c) => `<g transform="translate(${x},${y}) scale(${k})"><path class="face ${c}" d="M-62,128 C-62,36 62,36 62,128 Z"/><circle class="face ${c}" r="38"/></g>`;
   PAGES.push({
     id: 'bonanza-needs', name: 'Bonanza: requirements',
-    html: `<h2>Bonanza: requirements</h2><p class="sub">An AI chatbot that answers questions from aircraft manuals.</p><svg viewBox="0 0 1600 900">
+    html: `<h2>Bonanza: requirements</h2><p class="sub">An AI chatbot that answers questions from aircraft manuals. Targets, not tested yet.</p><svg viewBox="0 0 1600 900">
       <path class="l" d="M80,476 H960"/><g class="flight"><g transform="translate(110,172) scale(1.28)">${plane}</g></g>
       ${pop(person(1078, 262, 1, 'fp') + person(1218, 262, 1, 'fp') + person(1148, 296, 1.15, 'fa'), .5)}${pop(tx(1300, 372, '45', 'h', 'style="font-size:190px"') + tx(1390, 440, 'concurrent users', 's mid'), .7)}
-      ${need(0, 'Performance', '43 of 45', 'answers accepted')}${need(1, 'Response Time')}${need(2, 'Token Usage', '8,704', 'tokens per question')}${need(3, 'Token/Second')}</svg>`,
+      ${need(0, 'Performance', '43 of 45', 'answers accepted')}${need(1, 'Response Time', ['4 s', '35 s'], ['first word', 'full answer'])}${need(2, 'Token Usage', '8,704', 'tokens per question')}${need(3, 'Token/Second', '20', 'for each user, at least')}</svg>`,
   });
 
   /* solution: manuals feed search and fine-tuning, both feed the live servers */
@@ -310,9 +332,9 @@ const KIT = (() => {
       ${draw(up, 'lb', .5, 'stroke-width:6')}${draw(down, 'la', .5, 'stroke-width:6')}${dot(up, 'fb', 16)}${dot(down, 'fa', 16, -8)}
       ${pop(books, .1, -60)}${pop(lab(212, 580, 'Manuals'), .4)}
       ${pop(rack(440, 188, 340, [{ h: 176, t: 'GPU server, 8 × H200', c: 'b', gpu: 8 }]), .35, -60)}${pop(lab(610, 440, 'Fine-tuning Qwen'), .6)}
-      ${pop(`<path class="face fp" d="M525,530 v120 a85,28 0 0 0 170,0 v-120"/><path class="li" d="M525,590 a85,28 0 0 0 170,0"/><ellipse class="face fa" cx="610" cy="530" rx="85" ry="28"/>`, .5, -60)}${pop(lab(610, 734, 'Milvus search'), .75)}
+      ${pop(`<path class="face fp" d="M525,530 v120 a85,28 0 0 0 170,0 v-120"/><path class="li" d="M525,590 a85,28 0 0 0 170,0"/><ellipse class="face fa" cx="610" cy="530" rx="85" ry="28"/>`, .5, -60)}${pop(lab(610, 734, 'Milvus + BGE-M3'), .75)}
       ${pop(rack(870, 186, 320, [{ h: 52, t: 'Service switch', c: 'a', led: 4 }, { h: 52, t: 'CPU server', led: 3 }, { h: 114, t: 'H100', cls: 't', c: 'b', gpu: 1 }, { h: 114, t: 'L40S', cls: 't', c: 'a', gpu: 1, g: 'fa' }]), .7, -60)}${pop(lab(1030, 624, 'Live service', 'Qwen, in hybrid mode') + tx(1030, 708, 'on Supermicro servers', 's mid'), .95)}
-      ${pop(`<g transform="translate(-27,0)">${unit(1335, 502, 160, 46, { led: 5 })}<rect class="face fp" x="1305" y="346" width="220" height="146" rx="10"/><rect class="fa" x="1396" y="368" width="106" height="36" rx="8"/><path class="l" style="stroke-width:9" d="M1332,434 h120 M1332,464 h78"/></g>`, .9, -60)}${pop(lab(1388, 624, 'DGX Spark', 'Customer’s desktop'), 1.15)}</svg>`,
+      ${pop(`<g transform="translate(-27,0)">${unit(1335, 502, 160, 46, { led: 5 })}<rect class="face fp" x="1305" y="346" width="220" height="146" rx="10"/><rect class="fa" x="1396" y="368" width="106" height="36" rx="8"/><path class="l" style="stroke-width:9" d="M1332,434 h120 M1332,464 h78"/></g>`, .9, -60)}${pop(lab(1388, 624, 'DGX Spark', 'C++ / Qt app'), 1.15)}</svg>`,
   });
 
   /* results */
@@ -348,12 +370,12 @@ const KIT = (() => {
   const lab = (x, y, a, b) => tx(x, y, a, 't mid') + (b ? tx(x, y + 42, b, 's mid fm') : '');
 
   /* 1 hardware: two racks between three cooling units */
-  const cool = (x, d) => pop(`<rect class="fp" style="stroke:var(--a);stroke-width:3" x="${x}" y="190" width="56" height="496" rx="6"/><text class="s mid" transform="translate(${x + 38},438) rotate(-90)">Cooling</text>`, d, -60);
-  const farm = (x, n, d) => pop(rack(x, 190, 370, [{ h: 48, t: 'Patch panels' }, { h: 48, t: 'Service switch', c: 'a', led: 4 }, { h: 48, gap: 1 }, { h: 48, t: 'CPU server', led: 3 }, { h: 236, t: 'GPU server ' + n, c: 'b', gpu: 8, solid: 4, led: 3 }]) + tx(x + 185, 738, 'Rack ' + n, 't mid'), d, -60);
+  const cool = (x, d) => pop(`<rect class="fp" style="stroke:var(--a);stroke-width:3" x="${x}" y="190" width="56" height="496" rx="6"/><text class="s mid" transform="translate(${x + 38},476) rotate(-90)">Cooling, 60 kW</text>`, d, -60);
+  const farm = (x, n, d) => pop(rack(x, 190, 370, [{ h: 48, t: 'Patch panels' }, { h: 48, t: 'Service switch', c: 'a', led: 4 }, { h: 48, t: 'InfiniBand switch', c: 'b', led: 4 }, { h: 48, t: 'CPU server', led: 3 }, { h: 236, t: 'GPU server ' + n, c: 'b', gpu: 8, solid: 4, led: 3 }]) + tx(x + 185, 738, 'Rack ' + n, 't mid'), d, -60);
   const tiles = (x, y, rows = 1) => Array.from({ length: 8 * rows }, (_, i) => `<rect class="fb" x="${x + i % 4 * 50 + (i % 8 > 3 ? 216 : 0)}" y="${y + (i >> 3) * 50}" width="42" height="42" rx="4"/>`).join('');
-  const link = 'M526,286 H622';
+  const link = 'M526,286 H622', fast = 'M526,344 H622';
   page('hardware', 'hardware', 'In-house AI for 250 users, on two servers with NVIDIA H200 GPUs.',
-    cool(80, .1) + cool(546, .3) + cool(1012, .5) + farm(156, 'A', .15) + farm(622, 'B', .35) + draw(link, 'la', 1, 'stroke-width:7') + dot(link, 'fa', 6) +
+    cool(80, .1) + cool(546, .3) + cool(1012, .5) + farm(156, 'A', .15) + farm(622, 'B', .35) + draw(link, 'la', 1, 'stroke-width:7') + draw(fast, 'lb', 1.1, 'stroke-width:7') + dot(link, 'fa', 6) +
     pop(tx(1112, 226, 'Option A', 't') + tiles(1112, 252) + tx(1112, 368, '8 GPUs', 'h') + tx(1112, 412, '1,128 GB of GPU memory'), .8) +
     pop(tx(1112, 512, 'Option B', 't') + tiles(1112, 538, 2) + tx(1112, 708, '16 GPUs', 'h') + tx(1112, 752, '2,256 GB of GPU memory'), 1.1));
 
@@ -362,7 +384,7 @@ const KIT = (() => {
   const person = (x, y, k) => `<g transform="translate(${x},${y}) scale(${k})"><path class="face fa" d="M-62,128 C-62,36 62,36 62,128 Z"/><circle class="face fa" r="38"/></g>`;
   const wire = (d, t) => draw(d, 'la', t, 'stroke-width:6');
   const gpus = (y, n) => rack(1140, y, 380, [{ h: 128, t: 'GPU server ' + n, c: 'b', gpu: 4, led: 3 }]);
-  page('ha', 'high availability', 'If one server stops, the other carries everyone.',
+  page('ha', 'high availability', 'If one server stops, the other carries everyone. Target: new questions work again within 30 seconds.',
     wire('M230,430 C280,430 270,310 330,310', .4) + wire('M230,470 C280,470 270,610 330,610', .4) + wire('M530,310 H590 M530,610 H590', .6) + wire('M790,310 H850 M790,610 H850', .8) +
     wire('M1050,310 H1140 M1050,610 C1100,610 1090,330 1140,330', 1) + `<g class="ha-up">${wire('M1050,610 H1140 M1050,310 C1100,310 1090,590 1140,590', 1)}</g>` +
     dot('M230,430 C280,430 270,310 330,310 H1140', 'fa', 12) +
@@ -370,7 +392,7 @@ const KIT = (() => {
     pop(gpus(232, 'A') + `<g class="ha-up">${tx(1330, 214, '64 questions', 't mid')}</g><g class="ha-down">${tx(1330, 214, '128 questions', 't mid')}</g>`, .8, -40) +
     pop(`<g class="ha-dim">${gpus(532, 'B')}</g><g class="ha-up">${tx(1330, 734, '64 questions', 't mid')}</g><g class="ha-down">${tx(1330, 734, 'Stopped', 't mid')}</g>`, .9, -40) +
     draw('M1330,388 V424 M1330,496 V532', 'li', 1.2, 'stroke-width:6') + pop(tx(1330, 470, 'Documents in both racks', 's mid'), 1.2) +
-    pop(unit(330, 706, 300, 62, { t: 'Voting server', led: 2 }) + tx(654, 747, 'Third vote, outside both racks', 's fm'), 1.4));
+    pop(unit(330, 706, 300, 62, { t: 'Voting server', led: 2 }) + tx(654, 730, 'Third vote, outside both racks', 's fm') + tx(654, 768, 'Own power and network', 's fm'), 1.4));
 
   /* 3 software: what runs on the CPU and GPU servers, the way in (top) and the way back (bottom) */
   const shield = '<path class="face fa" d="M0,-84 L74,-56 V4 C74,48 40,72 0,88 C-40,72 -74,48 -74,4 V-56 Z"/><path style="fill:none;stroke:var(--bg);stroke-width:15;stroke-linecap:round;stroke-linejoin:round" d="M-32,2 L-8,28 L36,-24"/>';
@@ -381,15 +403,15 @@ const KIT = (() => {
   const ask = 'M320,365 C370,365 360,309 414,309', find = 'M628,364 V398', pick = 'M842,440 C866,440 850,390 874,390', toA = 'M982,390 C1034,390 1028,325 1080,325', toB = 'M982,390 C1034,390 1028,491 1080,491', back = 'M1060,574 H218 a18,18 0 0 1 -18,-18 V462';
   const w7 = 'stroke-width:7';
   page('software', 'software', 'Search and routing run on the CPU servers. The AI model runs on the GPU servers.',
-    zone(390, 620, 'CPU servers', .1) + zone(1060, 460, 'GPU servers', .2) +
+    zone(390, 620, 'CPU servers', .1) + zone(1060, 460, 'GPU servers, vLLM or SGLang', .2) +
     draw(back, 'li', 1.5, w7) + draw('M182,480 L200,458 L218,480', 'li', 2.2, w7) +
     draw(ask, 'la', .5, w7) + draw(find, 'la', .7, w7) + draw(pick, 'la', .9, w7) + draw(toA, 'lb', 1.1, w7) + draw(toB, 'lb', 1.1, w7) +
     dot(ask, 'fa', 8) + dot(back, 'fi', 16, 3) +
     pop(tx(84, 214, '250 users', 's fm') + '<rect class="face fp" x="80" y="275" width="240" height="180" rx="12"/><path class="li" d="M80,318 H320"/><path class="la" style="stroke-width:11" d="M116,420 H232"/>' + tx(114, 380, 'Portal', 't'), .3, -40) +
-    pop(card(414, 254, 428, 110, 'a', shield, 'Access check', 'who may see what'), .5, -40) +
+    pop(card(414, 254, 428, 110, 'a', shield, 'Sign-in, access', 'OIDC or SAML'), .5, -40) +
     pop(card(414, 398, 428, 110, 'a', disk, 'Document search', 'Milvus, BGE-M3'), .7, -40) +
     pop('<path class="face fa" d="M926,334 L982,390 L926,446 L870,390 Z"/><path style="fill:none;stroke:var(--bg);stroke-width:8;stroke-linecap:round;stroke-linejoin:round" d="M900,390 H917 L944,370 M917,390 L944,410"/>' + tx(926, 494, 'AI router', 't mid'), .9, -40) +
-    pop(card(1080, 250, 420, 150, 'b', chip, 'DeepSeek Flash', 'SGLang, server A'), 1.1, -40) + pop(card(1080, 416, 420, 150, 'b', chip, 'DeepSeek Flash', 'SGLang, server B'), 1.2, -40) +
+    pop(card(1080, 250, 420, 150, 'b', chip, 'DeepSeek Flash', 'V4.1, server A'), 1.1, -40) + pop(card(1080, 416, 420, 150, 'b', chip, 'DeepSeek Flash', 'V4.1, server B'), 1.2, -40) +
     pop(tx(418, 556, 'Answer with sources'), 1.7) +
     layer(618, 'Kubernetes', 'keeps two copies running', 1.4) + layer(698, 'Ubuntu Server', 'on every server', 1.5) +
     pop('<rect class="face fp" x="80" y="618" width="240" height="148" rx="8"/>' + tx(108, 664, 'Grafana', 't') + '<path class="la wave" style="stroke-width:7" d="M108,734 L142,712 L176,726 L216,692 L254,718 L292,700"/>', 1.6, 40));
@@ -410,13 +432,13 @@ const KIT = (() => {
   const rows = y => [0, 42, 100, 142].map(d => y + d);
   const names = y => tx(690, y + 48, 'Both running') + tx(690, y + 148, 'One down') + rows(y).map((v, i) => tx(X0 - 18, v + 28, 'AB'[i % 2], 't end')).join('');
   const grow = (x, y, w, c, d, o = 1) => `<rect class="grow ${c}" style="--d:${d}s;opacity:${o}" x="${x}" y="${y}" width="${w}" height="34" rx="4"/>`;
-  const time = [[11, 24], [6, 15], [22, 48], [11, 24]].map(([a, b], i) => { const y = rows(252)[i], d = .6 + i * .15; return grow(X0, y, a * 10 - 2, col[i % 2], d, .45) + grow(X0 + a * 10, y, (b - a) * 10, col[i % 2], d + .5) + pop(tx(X0 + a * 5, y + 27, a, 's mid') + tx(X0 + b * 10 + 16, y + 29, b + ' s', 't'), d + .7, 0); }).join('');
+  const time = [[13, 26], [7, 16], [26, 52], [13, 26]].map(([a, b], i) => { const y = rows(252)[i], d = .6 + i * .15; return grow(X0, y, a * 8 - 2, col[i % 2], d, .45) + grow(X0 + a * 8, y, (b - a) * 8, col[i % 2], d + .5) + pop(tx(X0 + a * 4, y + 27, a, 's mid') + tx(X0 + (b > 24 && b < 35 ? 35 : b) * 8 + 16, y + 29, b + ' s', 't'), d + .7, 0); }).join('');
   const rate = [40, 60, 20, 40].map((v, i) => { const y = rows(560)[i], d = 1 + i * .15; return grow(X0, y, v * 7, col[i % 2], d) + pop(tx(X0 + v * 7 + 16, y + 29, i === 2 ? 'about 20' : v, 't'), d + .6, 0); }).join('');
   page('estimates', 'estimates', 'Targets to test, with 128 questions at once. A has 4 GPUs in each server, B has 8.',
-    pop(tx(80, 230, 'Performance', 't') + `<circle cx="156" cy="340" r="${R}" style="fill:none;stroke:var(--line);stroke-width:26"/><circle cx="156" cy="340" r="${R}" transform="rotate(-90 156 340)" style="fill:none;stroke:var(--ink);stroke-width:26;stroke-dasharray:${(C * .95).toFixed(1)} ${C.toFixed(1)}"/>` + tx(268, 348, '95%', 'h') + tx(268, 392, 'of answers accepted'), .2) +
-    pop(tx(80, 538, 'Token Usage', 't') + '<rect class="fm" x="80" y="566" width="376" height="76" rx="5"/><rect class="fi" x="460" y="566" width="24" height="76" rx="5"/>' + tx(268, 614, '8,192 in', 't mid fg') + tx(500, 614, '512 out', 's') + tx(80, 722, '8,704', 'h') + tx(270, 722, 'tokens per question, at most'), .4) +
+    pop(tx(80, 230, 'Performance', 't') + `<circle cx="156" cy="340" r="${R}" style="fill:none;stroke:var(--line);stroke-width:26"/><circle cx="156" cy="340" r="${R}" transform="rotate(-90 156 340)" style="fill:none;stroke:var(--ink);stroke-width:26;stroke-dasharray:${(C * .99).toFixed(1)} ${C.toFixed(1)}"/>` + tx(268, 348, '99%', 'h') + tx(268, 392, 'of answers accepted') + tx(268, 430, '248 of 250 test questions', 's fm'), .2) +
+    pop(tx(80, 538, 'Token Usage', 't') + '<rect class="fm" x="80" y="566" width="380" height="76" rx="5"/><rect class="fi" x="464" y="566" width="20" height="76" rx="5"/>' + tx(268, 614, '9,488 in', 't mid fg') + tx(500, 614, '512 out', 's') + tx(80, 722, '10,000', 'h') + tx(278, 722, 'tokens per question, at most'), .4) +
     pop(tx(690, 230, 'Response Time', 't') + tx(X0, 230, 'first word, then full answer', 's fm') + names(252), .4) + time +
-    draw(`M${X0 + 350},244 V440`, 'li', 1.4, 'stroke-width:3') + pop(tx(X0 + 350, 472, '35 s limit', 's mid'), 1.5) +
+    draw(`M${X0 + 280},244 V440`, 'li', 1.4, 'stroke-width:3') + pop(tx(X0 + 280, 472, '35 s limit', 's mid'), 1.5) +
     pop(tx(690, 538, 'Token/Second', 't') + tx(X0, 538, 'for each user, at least', 's fm') + names(560), .8) + rate);
 })();
 </script>
@@ -444,8 +466,20 @@ const KIT = (() => {
 })();
 </script>
 <script>
-  /* page still to build */
-  PAGES.push({ id: 'cost', name: 'Estimated cost' });
+/* Estimated cost: total price of each option, in euros. Each option has two racks with one GPU server and one CPU server. */
+(() => {
+  const { rack, tx, pop } = KIT;
+  const X = 800, W = 720, MAX = 1415146;
+  const box = (x, y, r, solid, d) => pop(rack(x, y, 330, [{ h: 52, t: 'CPU server ' + r, led: 3 }, { h: 148, t: 'GPU server ' + r, c: 'b', gpu: 8, solid, led: 3 }]), d, -60);
+  const option = (n, y, solid, total, c, d) => box(80, y, 'A', solid, d) + box(430, y, 'B', solid, d + .15) +
+    pop(tx(X, y + 30, 'Option ' + n, 't') + tx(X + W, y + 30, `${solid * 2} × NVIDIA H200, 141 GB`, 's end') + tx(X, y + 120, '€' + total.toLocaleString('en-US'), 'h', 'style="font-size:96px"') + tx(X, y + 164, 'Total for all 4 servers'), d + .3) +
+    `<rect class="grow ${c}" style="--d:${d + .5}s" x="${X}" y="${y + 186}" width="${(total / MAX * W).toFixed(1)}" height="50" rx="5"/>`;
+  PAGES.push({
+    id: 'cost', name: 'Estimated cost',
+    html: `<h2>Estimated cost</h2><p class="sub">Each rack has one GPU server (Supermicro 5126GS-TNRT2) and one CPU server (Supermicro X14DBI-T).</p><svg viewBox="0 0 1600 900">
+      ${option('A', 200, 4, 1044800, 'fb', .1)}${option('B', 490, 8, 1415146, 'fa', .5)}${pop(tx(245, 776, 'Rack A', 't mid') + tx(595, 776, 'Rack B', 't mid'), 1)}</svg>`,
+  });
+})();
 </script>
 <script>
 /* Deck engine: one map, a camera, and pages that switch .on when the camera arrives or leaves. */
@@ -470,18 +504,34 @@ const KIT = (() => {
     return `M${x1},${ay} C${m},${ay} ${m},${by} ${x2},${by}`;
   }).map(d => `<path d="${d}" class="la" style="stroke-width:9"/>`).join('');
 
-  /* theme button: goes to the next theme and remembers it on this computer */
-  const THEMES = { ink: 'Ink and orchid', violet: 'Violet night', cold: 'Cold aisle', aubergine: 'Aubergine', slack: 'Slack dark' }, themeBtn = $('#theme'), root = document.documentElement;
+  /* theme button: opens a list, and the choice is remembered on this computer */
+  const GROUPS = {
+    Purple: { ink: 'Ink and orchid', violet: 'Violet night', cold: 'Cold aisle', aubergine: 'Aubergine', slack: 'Slack dark' },
+    Yellow: { 'ink-yellow': 'Ink and yellow', 'cold-yellow': 'Cold aisle yellow', midnight: 'Midnight', graphite: 'Graphite', sea: 'Deep sea', espresso: 'Espresso' },
+    'More colors': { coral: 'Coral and teal', green: 'Green and blue', blue: 'Blue and mint', pink: 'Pink and cyan', red: 'Red and steel blue', orange: 'Orange and blue' }
+  };
+  const THEMES = Object.assign({}, ...Object.values(GROUPS)), themeBtn = $('#theme'), themes = $('#themes'), root = document.documentElement;
+  themes.innerHTML = Object.entries(GROUPS).map(([g, t]) => `<div><h3>${g}</h3>${Object.entries(t).map(([id, n]) => `<button data-id="${id}"><i data-theme="${id}"></i>${n}</button>`).join('')}</div>`).join('');
+  const swatches = [...themes.querySelectorAll('button')];
   function theme(id, save) {
-    if (!THEMES[id]) id = 'ink';
+    if (!Object.hasOwn(THEMES, id)) id = 'cold';
     root.dataset.theme = id; themeBtn.title = `Theme: ${THEMES[id]}`; themeBtn.setAttribute('aria-label', themeBtn.title + '. Change theme');
+    swatches.forEach(b => b.dataset.id === id ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
     if (save) try { localStorage.setItem('fartech-theme', id); } catch {}
   }
-  const nextTheme = () => { const k = Object.keys(THEMES); theme(k[(k.indexOf(root.dataset.theme) + 1) % k.length], true); };
+  const listOpen = () => !themes.inert;
+  function list(open) {
+    if (open === listOpen()) return;
+    if (open) toggle(false);
+    themes.inert = !open; themeBtn.setAttribute('aria-expanded', open);
+    /* closing gives Space back to "next page" */
+    open ? swatches.find(b => b.hasAttribute('aria-current')).focus({ preventScroll: true }) : themeBtn.blur();
+  }
   let saved; try { saved = localStorage.getItem('fartech-theme'); } catch {}
   theme(saved);
-  /* after a mouse click, give Space back to "next page" */
-  themeBtn.onclick = e => { nextTheme(); if (e.detail) themeBtn.blur(); };
+  themeBtn.onclick = () => list(!listOpen());
+  swatches.forEach(b => b.onclick = () => { theme(b.dataset.id, true); list(false); });
+  addEventListener('pointerdown', e => { if (!e.target.closest('#themes,#theme')) list(false); });
 
   /* menu: a new column starts at each of these pages */
   const SECTIONS = { who: 'FarTech', zitel: 'Telecom', 'bonanza-needs': 'Bonanza', 'proposal-hardware': 'Our proposal', questions: 'Cost' };
@@ -497,6 +547,7 @@ const KIT = (() => {
   const isOpen = () => !menu.inert;
   function toggle(open) {
     if (open === isOpen()) return;
+    if (open) list(false);
     menu.inert = !open; menuBtn.setAttribute('aria-expanded', open); menuBtn.textContent = open ? 'Close' : 'Menu';
     items.forEach((b, i) => i === cur ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
     open ? items[cur].focus({ preventScroll: true }) : menuBtn.blur();
@@ -531,19 +582,20 @@ const KIT = (() => {
     if (over) return go(cur);
     tok++; over = true; PAGES[cur].leave?.(); chrome(); els.forEach(e => e.classList.add('on')); fly(ALL);
   }
-  const step = d => { toggle(false); go(over ? cur : cur + d); };
+  const step = d => { toggle(false); list(false); go(over ? cur : cur + d); };
 
   menuBtn.onclick = () => toggle(!isOpen()); menu.onclick = e => { if (!e.target.closest('button')) toggle(false); };
   $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
   addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target.closest?.('button') && (e.key === 'Enter' || e.key === ' ')) return;
-    if (e.key === 't') return nextTheme();
+    if (e.key === 't') return list(!listOpen());
     if (e.key === 'm') return toggle(!isOpen());
-    if (isOpen()) {
+    if (isOpen() || listOpen()) {
+      const set = isOpen() ? items : swatches;
       const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-      if (e.key === 'Escape') toggle(false);
-      if (d) { e.preventDefault(); items[(items.indexOf(document.activeElement) + d + items.length) % items.length].focus(); }
+      if (e.key === 'Escape') { toggle(false); list(false); }
+      if (d) { e.preventDefault(); set[(set.indexOf(document.activeElement) + d + set.length) % set.length].focus(); }
       return;
     }
     if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); step(1); }
