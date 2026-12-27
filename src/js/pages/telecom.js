@@ -62,6 +62,7 @@
     pop(arrow(320, 330, 566) + `<path class="lb" style="stroke-width:6" d="M566,440 H320 M336,426 L320,440 L336,454"/>` + tx(443, 306, 'Voice', 's mid') + tx(443, 486, 'Spoken reply', 's mid'), .8) +
     pop(human(190, 322, 1) + '</g>', .1, -50) + pop(lab(190, 566, 'Customer'), .3) +
     pop(`<path class="l" style="stroke-width:40" d="${erp}"/><path class="la" style="stroke-width:6" d="${erp}"/>` + dot('M1230,600 H1120 V475 H1020', 'fi', 12), .9) +
+    pop(`<rect class="face fa" x="1050" y="502" width="140" height="70" rx="10"/>` + tx(1120, 550, 'RAG', 't mid fg'), 1.1) +
     pop(rack(580, 200, 440, [...['Persian speech to text', 'Qwen voice agent', 'Internal chatbot', 'RAG for the ERP (BSS)'].map(t => ({ h: 66, t, c: 'a', led: 3 })), { h: 96, c: 'b', tile: 'NVIDIA A100' }]), .2, -80) + pop(lab(800, 688, 'AI server', 'Adapt, compress, serve, measure'), .5) +
     pop(arrow(1036, 300, 1216), .9) + pop(human(1340, 262, .78) + `<path class="la" style="stroke-width:10" d="M-68,4 A68,68 0 0 1 68,4"/><rect class="face fa" x="-81" y="-10" width="26" height="48" rx="11"/><rect class="face fa" x="55" y="-10" width="26" height="48" rx="11"/></g>`, .6, -50) + pop(lab(1340, 456, 'Human agent'), .8) +
     pop(stack(1340, 688, 110, 2, { top: 'fa' }), .7, -60) + pop(lab(1340, 736, 'ERP (BSS)'), .9));
