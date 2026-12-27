@@ -25,4 +25,8 @@ Then run:
 
     python3 form/build.py
 
+This makes both pages: `index.html` (the form) and `questions.html` (only the questions, in English, to read or print).
+
+The form links to `AI-Infrastructure-Questions-EN.pdf`, which does not update by itself. After changing the questions, open `questions.html`, print it with "Save as PDF", and replace that file.
+
 The sheet's columns use the English topics. A new topic gets a new column in the sheet. A renamed topic also counts as new. Old columns stay.

@@ -1,4 +1,4 @@
-"""Make form/index.html from questions.md, template.html and the deck's Cold aisle yellow theme and logo.
+"""Make form/index.html (the form) and form/questions.html (only the questions, in English) from questions.md, the two templates and the deck's Cold aisle yellow theme and logo.
 Run: python3 form/build.py [path to questions.md]"""
 import re, sys
 from html import escape
@@ -33,22 +33,32 @@ def two(en, fa):
     fa = fa.replace('،', '،\u200f')  # keeps a list of English names in right-to-left order
     return f'<span lang="en">{escape(en)}</span><span lang="fa">{escape(fa)}</span>'
 
-rack = body = ''
+# one shape per section, in order: the chip, bars and building from the deck's Questions page
+shapes = re.findall(r"^    \w+: '(<path.+)',$", (src / 'js/pages/questions.js').read_text(encoding='utf-8'), re.M)
+
+rack = body = plain = ''
 n = 0
 for i, (title, title_fa, qs) in enumerate(sections, 1):
-    leds = cards = ''
+    leds = cards = rows = ''
+    shape = f'<svg class="shape" viewBox="-20 -20 40 40" aria-hidden="true">{shapes[i - 1]}</svg>' if i <= len(shapes) else ''
     for (topic, text), (topic_fa, text_fa) in qs:
         n += 1
+        rows += f'<div><dt>{escape(topic)}</dt><dd>{escape(text)}</dd></div>\n'
         leds += f'<i data-led="q{n}"></i>'
         cards += f'<div class="q"><label for="q{n}"><b>{two(topic, topic_fa)}</b><small>{two(text, text_fa)}</small></label><textarea id="q{n}" name="{escape(topic)}" maxlength="5000"></textarea></div>\n'
-    rack += f'<a href="#s{i}">{two(title, title_fa)}<span class="leds" aria-hidden="true">{leds}</span></a>'
-    body += f'<section id="s{i}"><h2>{two(title, title_fa)}</h2>\n{cards}</section>\n'
+    plain += f'<section><h1>{shape}{escape(title)}</h1>\n<dl>\n{rows}</dl></section>\n'
+    rack += f'<a href="#s{i}">{shape}{two(title, title_fa)}<span class="leds" aria-hidden="true">{leds}</span></a>'
+    body += f'<section id="s{i}"><h2>{shape}{two(title, title_fa)}</h2>\n{cards}</section>\n'
 
 themes = '\n'.join(l for l in (src / 'css/deck.css').read_text(encoding='utf-8').splitlines() if l.startswith((':root{', '[data-theme=cold-yellow]')))
 logo = re.search(r'const LOGO = `(.+?)`', (src / 'js/logo.js').read_text(encoding='utf-8'), re.S)[1]
-html = (here / 'template.html').read_text(encoding='utf-8')
-for mark, value in {'/*THEMES*/': themes, '<!--LOGO-->': logo, '<!--RACK-->': rack, '<!--SECTIONS-->': body}.items():
-    assert mark in html, mark
-    html = html.replace(mark, value)
-(here / 'index.html').write_text(html, encoding='utf-8')
-print(f'form/index.html: {len(sections)} sections, {n} questions')
+for template, page, marks in [
+    ('template.html', 'index.html', {'<!--RACK-->': rack, '<!--SECTIONS-->': body}),
+    ('questions.template.html', 'questions.html', {'<!--SECTIONS-->': plain}),
+]:
+    html = (here / template).read_text(encoding='utf-8')
+    for mark, value in {'/*THEMES*/': themes, '<!--LOGO-->': logo, **marks}.items():
+        assert mark in html, mark
+        html = html.replace(mark, value)
+    (here / page).write_text(html, encoding='utf-8')
+    print(f'form/{page}: {len(sections)} sections, {n} questions')
