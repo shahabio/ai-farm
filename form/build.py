@@ -46,7 +46,7 @@ for i, (title, title_fa, qs) in enumerate(sections, 1):
         rows += f'<div><dt>{escape(topic)}</dt><dd>{escape(text)}</dd></div>\n'
         leds += f'<i data-led="q{n}"></i>'
         cards += f'<div class="q"><label for="q{n}"><b>{two(topic, topic_fa)}</b><small>{two(text, text_fa)}</small></label><textarea id="q{n}" name="{escape(topic)}" maxlength="5000"></textarea></div>\n'
-    plain += f'<section><h1>{shape}{escape(title)}</h1>\n<dl>\n{rows}</dl></section>\n'
+    plain += f'<section><h2>{shape}{escape(title)}</h2>\n<dl>\n{rows}</dl></section>\n'
     rack += f'<a href="#s{i}">{shape}{two(title, title_fa)}<span class="leds" aria-hidden="true">{leds}</span></a>'
     body += f'<section id="s{i}"><h2>{shape}{two(title, title_fa)}</h2>\n{cards}</section>\n'
 

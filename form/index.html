@@ -53,8 +53,9 @@ textarea:focus{outline:0;border-color:var(--a)}
 .trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 .send{margin-top:48px;display:flex;flex-wrap:wrap;gap:14px}
-button{font:600 18px/1.2 var(--body);color:var(--ink);padding:14px 24px;border:2px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;transition:border-color .2s}
-button:hover{border-color:var(--ink)}
+button,.btn{font:600 18px/1.2 var(--body);color:var(--ink);padding:14px 24px;border:2px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;transition:border-color .2s}
+.btn{text-decoration:none;text-align:center}
+button:hover,.btn:hover{border-color:var(--ink)}
 button.main{background:var(--a);border-color:var(--a);color:var(--bg)}
 button.main:hover{border-color:var(--ink)}
 button:disabled{opacity:.5;cursor:default}
@@ -71,7 +72,7 @@ button:disabled{opacity:.5;cursor:default}
   #lang{top:36px;inset-inline-end:20px}main h1{padding:0}
   h1{font-size:36px}h2{font-size:28px;margin-top:56px}
 }
-@media(max-width:520px){.send button{width:100%}}
+@media(max-width:520px){.send>*{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -114,7 +115,7 @@ button:disabled{opacity:.5;cursor:default}
 
       <div class="send">
         <button class="main" id="send"><span lang="en">Send answers</span><span lang="fa">ارسال پاسخ‌ها</span></button>
-        <button type="button" id="download"><span lang="en">Download for Excel</span><span lang="fa">دانلود برای اکسل</span></button>
+        <a class="btn" href="AI-Infrastructure-Questions-EN.pdf" download><span lang="en">Download questions (PDF)</span><span lang="fa">دانلود پرسش‌ها (PDF)</span></a>
       </div>
       <p id="status" role="status"></p>
     </form>
@@ -134,11 +135,11 @@ button:disabled{opacity:.5;cursor:default}
   const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
   const TEXT = {
     en: { title: 'FarTech: AI farm questionnaire', count: (n, all) => `${n} of ${all} answered`, empty: 'Answer at least one question first.', busy: 'Sending…',
-      off: 'Sending is not set up yet. Use "Download for Excel" and send us the file.',
-      bad: 'We could not confirm that your answers arrived. They are still saved in this browser. Try again, or download them and send us the file.' },
+      off: 'Sending is not set up yet. Please contact us.',
+      bad: 'We could not confirm that your answers arrived. They are still saved in this browser. Please try again, or contact us.' },
     fa: { title: 'فارتک: پرسش‌نامه زیرساخت هوش مصنوعی', count: (n, all) => `${n.toLocaleString('fa-IR')} از ${all.toLocaleString('fa-IR')} پاسخ داده شده`, empty: 'ابتدا دست‌کم به یک پرسش پاسخ دهید.', busy: 'در حال ارسال…',
-      off: 'ارسال هنوز راه‌اندازی نشده است. از «دانلود برای اکسل» استفاده کنید و فایل را برای ما بفرستید.',
-      bad: 'نتوانستیم رسیدن پاسخ‌ها را تأیید کنیم. پاسخ‌ها هنوز در این مرورگر ذخیره‌اند. دوباره تلاش کنید، یا آن‌ها را دانلود کنید و فایل را برای ما بفرستید.' },
+      off: 'ارسال هنوز راه‌اندازی نشده است. لطفاً با ما تماس بگیرید.',
+      bad: 'نتوانستیم رسیدن پاسخ‌ها را تأیید کنیم. پاسخ‌ها هنوز در این مرورگر ذخیره‌اند. لطفاً دوباره تلاش کنید، یا با ما تماس بگیرید.' },
   };
 
   /* draft: the id stays the same, so sending again updates the same row in the sheet */
@@ -186,16 +187,6 @@ button:disabled{opacity:.5;cursor:default}
     areas.forEach(a => a.readOnly = false); $('send').disabled = false;
   });
 
-  $('download').onclick = () => {
-    /* a leading = + - @ would run as a formula in Excel, so it gets a ' in front */
-    const cell = v => '"' + String(v).replace(/^(?=[=+\-@\t\r])/, "'").replace(/"/g, '""') + '"';
-    const topic = a => form.querySelector(`label[for="${a.id}"] b [lang="${root.lang}"]`).textContent;
-    const rows = [root.lang === 'fa' ? ['پرسش', 'پاسخ'] : ['Question', 'Answer'], ...areas.map(a => [topic(a), a.value])];
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' }));
-    a.download = 'ai-farm-answers.csv'; a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  };
 })();
 </script>
 </body>
