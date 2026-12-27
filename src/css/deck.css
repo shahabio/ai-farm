@@ -4,6 +4,19 @@
 [data-theme=aubergine]{--bg:#1f0b21;--panel:#2f1332;--line:#5a2f5e;--ink:#f9f4f9;--mute:#bda6bf;--a:#36c5f0;--b:#b862c6;--glow:#35143a}
 [data-theme=slack]{--bg:#1a1d21;--panel:#24282d;--line:#43484f;--ink:#f0f0f1;--mute:#a3a6ab;--a:#2eb67d;--b:#a05cb5;--glow:#23282e}
 [data-theme=cold]{--bg:#0b1114;--panel:#121b20;--line:#2f414a;--ink:#e6eff0;--mute:#93a7ad;--a:#2aa897;--b:#9c63a6;--glow:#12262a}
+[data-theme=ink]{--bg:#0a1020;--panel:#121b30;--line:#2c3b59;--ink:#e8eef8;--mute:#95a3bd;--a:#8cc4ea;--b:#a153b3;--glow:#15233f}
+[data-theme=cold-yellow]{--bg:#0b1114;--panel:#121b20;--line:#2f414a;--ink:#e6eff0;--mute:#93a7ad;--a:#2aa897;--b:#d08327;--glow:#12262a}
+[data-theme=ink-yellow]{--bg:#0a1020;--panel:#121b30;--line:#2c3b59;--ink:#e8eef8;--mute:#95a3bd;--a:#8cc4ea;--b:#d08327;--glow:#15233f}
+[data-theme=midnight]{--bg:#0a0f2c;--panel:#141b45;--line:#33407a;--ink:#eceffc;--mute:#9ea8d2;--a:#7b8cf2;--b:#d08327;--glow:#17205a}
+[data-theme=graphite]{--bg:#121314;--panel:#1d1f21;--line:#3c4045;--ink:#f1f2f3;--mute:#a2a7ad;--a:#4f97cf;--b:#d08327;--glow:#1f2225}
+[data-theme=sea]{--bg:#04171c;--panel:#0b262e;--line:#1f4a56;--ink:#e6f4f6;--mute:#8fb0b8;--a:#1fa9c4;--b:#d08327;--glow:#0a3039}
+[data-theme=espresso]{--bg:#18110d;--panel:#261c16;--line:#4d3b30;--ink:#f7efe8;--mute:#b8a598;--a:#4a9fd0;--b:#d08327;--glow:#2c1f17}
+[data-theme=coral]{--bg:#0f1418;--panel:#182026;--line:#36444d;--ink:#eef2f3;--mute:#9caab1;--a:#2aa79b;--b:#e2635c;--glow:#1a262c}
+[data-theme=green]{--bg:#0c110d;--panel:#161d17;--line:#344036;--ink:#eef3ee;--mute:#9faca1;--a:#5b8def;--b:#6da524;--glow:#18231a}
+[data-theme=blue]{--bg:#080f1d;--panel:#111b2f;--line:#2a3b5c;--ink:#e9f0fa;--mute:#93a5c1;--a:#2fae84;--b:#3f7fe8;--glow:#12213f}
+[data-theme=pink]{--bg:#0d0f17;--panel:#181b27;--line:#393e54;--ink:#f2f2f7;--mute:#a4a8ba;--a:#2aa7c9;--b:#d94f93;--glow:#1c2033}
+[data-theme=red]{--bg:#141213;--panel:#201d1e;--line:#443e40;--ink:#f4f1f1;--mute:#aea6a8;--a:#5f9bd1;--b:#d9484c;--glow:#272223}
+[data-theme=orange]{--bg:#0a1220;--panel:#131d30;--line:#2f405e;--ink:#ebf0f8;--mute:#98a6bf;--a:#4a90e0;--b:#e0692e;--glow:#162642}
 *{box-sizing:border-box;margin:0}
 html{height:100%;overflow:hidden}
 /* clip, not hidden: the map is bigger than the window and must never scroll it */
@@ -82,7 +95,15 @@ svg text.fm{fill:var(--mute)}svg text.fg{fill:var(--bg)}
 #menu h3{font:700 38px/1.2 var(--disp);padding:0 18px 20px}
 #menu button{display:block;width:100%;padding:15px 18px;border-radius:6px;font-size:28px;text-align:left;color:var(--mute);transition:color .2s,background .2s}
 #menu button:hover{color:var(--ink);background:var(--panel)}
-#menu button[aria-current]{color:var(--ink);background:var(--b)}
+#menu button[aria-current]{color:var(--ink);background:var(--panel);box-shadow:inset 6px 0 var(--b)}
+/* theme list: opens above the theme button. Each dot carries its own data-theme, so it shows that theme's colors. */
+#themes{position:absolute;right:80px;bottom:104px;width:1120px;padding:28px 24px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border:2px solid var(--line);border-radius:12px;background:var(--bg);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .25s,transform .4s var(--ease),visibility 0s .25s}
+#themes:not([inert]){opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .4s var(--ease)}
+#themes h3{font:700 30px/1.2 var(--disp);padding:0 16px 14px}
+#themes button{display:flex;align-items:center;gap:18px;width:100%;padding:11px 16px;border-radius:6px;font-size:26px;text-align:left;color:var(--mute);transition:color .2s,background .2s}
+#themes button:hover{color:var(--ink);background:var(--panel)}
+#themes button[aria-current]{color:var(--ink);background:var(--panel);box-shadow:inset 6px 0 var(--b)}
+#themes i{flex:none;width:38px;height:38px;border-radius:50%;border:6px solid var(--bg);outline:2px solid var(--line);background:linear-gradient(90deg,var(--a) 50%,var(--b) 50%)}
 #count{min-width:64px;text-align:center;color:var(--mute);font-variant-numeric:tabular-nums}
 
 /* page: who we are */
@@ -91,4 +112,4 @@ svg text.fm{fill:var(--mute)}svg text.fg{fill:var(--bg)}
 .on .who-id{opacity:1;transform:none;transition-delay:.2s}
 .who-id .logo{width:350px;display:block;margin-left:-4px}
 
-@media (prefers-reduced-motion:reduce){.on .flight,.on .wave,.on .ring,.on .flow,.on .led,.on .ha-up,.on .ha-down,.on .ha-dim{animation:none}.draw,.pop,.grow,.flight,.page h2,.who-id,#menu,#menu>div{transition-duration:.01s!important;transition-delay:0s!important}}
+@media (prefers-reduced-motion:reduce){.on .flight,.on .wave,.on .ring,.on .flow,.on .led,.on .ha-up,.on .ha-down,.on .ha-dim{animation:none}.draw,.pop,.grow,.flight,.page h2,.who-id,#menu,#menu>div,#themes{transition-duration:.01s!important;transition-delay:0s!important}}

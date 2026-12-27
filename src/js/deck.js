@@ -20,18 +20,34 @@
     return `M${x1},${ay} C${m},${ay} ${m},${by} ${x2},${by}`;
   }).map(d => `<path d="${d}" class="la" style="stroke-width:9"/>`).join('');
 
-  /* theme button: goes to the next theme and remembers it on this computer */
-  const THEMES = { ink: 'Ink and orchid', violet: 'Violet night', cold: 'Cold aisle', aubergine: 'Aubergine', slack: 'Slack dark' }, themeBtn = $('#theme'), root = document.documentElement;
+  /* theme button: opens a list, and the choice is remembered on this computer */
+  const GROUPS = {
+    Purple: { ink: 'Ink and orchid', violet: 'Violet night', cold: 'Cold aisle', aubergine: 'Aubergine', slack: 'Slack dark' },
+    Yellow: { 'ink-yellow': 'Ink and yellow', 'cold-yellow': 'Cold aisle yellow', midnight: 'Midnight', graphite: 'Graphite', sea: 'Deep sea', espresso: 'Espresso' },
+    'More colors': { coral: 'Coral and teal', green: 'Green and blue', blue: 'Blue and mint', pink: 'Pink and cyan', red: 'Red and steel blue', orange: 'Orange and blue' }
+  };
+  const THEMES = Object.assign({}, ...Object.values(GROUPS)), themeBtn = $('#theme'), themes = $('#themes'), root = document.documentElement;
+  themes.innerHTML = Object.entries(GROUPS).map(([g, t]) => `<div><h3>${g}</h3>${Object.entries(t).map(([id, n]) => `<button data-id="${id}"><i data-theme="${id}"></i>${n}</button>`).join('')}</div>`).join('');
+  const swatches = [...themes.querySelectorAll('button')];
   function theme(id, save) {
-    if (!THEMES[id]) id = 'ink';
+    if (!Object.hasOwn(THEMES, id)) id = 'ink';
     root.dataset.theme = id; themeBtn.title = `Theme: ${THEMES[id]}`; themeBtn.setAttribute('aria-label', themeBtn.title + '. Change theme');
+    swatches.forEach(b => b.dataset.id === id ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
     if (save) try { localStorage.setItem('fartech-theme', id); } catch {}
   }
-  const nextTheme = () => { const k = Object.keys(THEMES); theme(k[(k.indexOf(root.dataset.theme) + 1) % k.length], true); };
+  const listOpen = () => !themes.inert;
+  function list(open) {
+    if (open === listOpen()) return;
+    if (open) toggle(false);
+    themes.inert = !open; themeBtn.setAttribute('aria-expanded', open);
+    /* closing gives Space back to "next page" */
+    open ? swatches.find(b => b.hasAttribute('aria-current')).focus({ preventScroll: true }) : themeBtn.blur();
+  }
   let saved; try { saved = localStorage.getItem('fartech-theme'); } catch {}
   theme(saved);
-  /* after a mouse click, give Space back to "next page" */
-  themeBtn.onclick = e => { nextTheme(); if (e.detail) themeBtn.blur(); };
+  themeBtn.onclick = () => list(!listOpen());
+  swatches.forEach(b => b.onclick = () => { theme(b.dataset.id, true); list(false); });
+  addEventListener('pointerdown', e => { if (!e.target.closest('#themes,#theme')) list(false); });
 
   /* menu: a new column starts at each of these pages */
   const SECTIONS = { who: 'FarTech', zitel: 'Telecom', 'bonanza-needs': 'Bonanza', 'proposal-hardware': 'Our proposal', questions: 'Cost' };
@@ -47,6 +63,7 @@
   const isOpen = () => !menu.inert;
   function toggle(open) {
     if (open === isOpen()) return;
+    if (open) list(false);
     menu.inert = !open; menuBtn.setAttribute('aria-expanded', open); menuBtn.textContent = open ? 'Close' : 'Menu';
     items.forEach((b, i) => i === cur ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
     open ? items[cur].focus({ preventScroll: true }) : menuBtn.blur();
@@ -81,19 +98,20 @@
     if (over) return go(cur);
     tok++; over = true; PAGES[cur].leave?.(); chrome(); els.forEach(e => e.classList.add('on')); fly(ALL);
   }
-  const step = d => { toggle(false); go(over ? cur : cur + d); };
+  const step = d => { toggle(false); list(false); go(over ? cur : cur + d); };
 
   menuBtn.onclick = () => toggle(!isOpen()); menu.onclick = e => { if (!e.target.closest('button')) toggle(false); };
   $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
   addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target.closest?.('button') && (e.key === 'Enter' || e.key === ' ')) return;
-    if (e.key === 't') return nextTheme();
+    if (e.key === 't') return list(!listOpen());
     if (e.key === 'm') return toggle(!isOpen());
-    if (isOpen()) {
+    if (isOpen() || listOpen()) {
+      const set = isOpen() ? items : swatches;
       const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-      if (e.key === 'Escape') toggle(false);
-      if (d) { e.preventDefault(); items[(items.indexOf(document.activeElement) + d + items.length) % items.length].focus(); }
+      if (e.key === 'Escape') { toggle(false); list(false); }
+      if (d) { e.preventDefault(); set[(set.indexOf(document.activeElement) + d + set.length) % set.length].focus(); }
       return;
     }
     if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); step(1); }
