@@ -258,16 +258,16 @@ const KIT = (() => {
     pop(band(C, 'Control') + band(D, 'Data'), .1) + pop(tx(105, 240, '4G', 'h', 'style="font-size:54px"') + tx(985, 240, '5G', 'h', 'style="font-size:54px"'), .3) +
     gen([180, 390, 600], ['MME', 'SGW-C', 'PGW-C'], ['eNB', 'SGW-U', 'PGW-U'], 'Internet', 792, .4) + gen([1060, 1270], ['AMF', 'SMF'], ['gNB', 'UPF'], 'Data network', 1512, .7));
 
-  /* MCI and TCI share a page: private traffic moves in a tunnel, and the wide pipe flows */
-  const t1 = 'M230,470 C420,470 400,330 620,330', t2 = 'M230,470 C420,470 400,570 620,570';
+  /* MCI and TCI share a page: each core has its own private tunnel, and the wide pipe flows */
+  const t1 = 'M230,325 H620', t2 = 'M230,563 H620';
   const tube = d => `<path class="l" style="stroke-width:40" d="${d}"/><path class="la" style="stroke-width:6" d="${d}"/>`;
   const office = oy => { const P = iso(630, oy); return cube(P, 0, 0, 80, 80, 116) + [34, 62, 90].map(z => `<path class="la" style="stroke-width:7" d="${poly([P(18, 80, z), P(62, 80, z)])} ${poly([P(80, 62, z), P(80, 18, z)])}"/>`).join(''); };
   const house = y => `<path class="face fp" d="M860,${y} L916,${y - 44} L972,${y} V${y + 50} H860 Z"/><rect class="face fa" x="902" y="${y + 12}" width="28" height="38"/>`, homes = [320, 440, 560];
   const [gx, gy, r] = [1438, 440, 82];
-  page('operators', 'MCI and TCI', head('MCI', 'Packet core and private enterprise networks') + head('TCI', 'Carrier-grade NAT for its internet services', 860),
+  page('operators', 'MCI and TCI', head('MCI', 'LTE packet core, 5G core and private networks') + head('TCI', 'Carrier-grade NAT for its internet services', 860),
     draw('M810,80 V720', 'l', .1) +
-    pop(tube(t1) + tube(t2) + dot(t1, 'fi', 12), .5) + pop(stack(230, 622, 130), .1, -80) + pop(lab(230, 680, 'Packet core'), .5) +
-    pop(office(346), .4, -60) + pop(office(584), .6, -60) + pop(lab(630, 438, 'Enterprise APN') + lab(630, 680, 'Enterprise VPN'), .8) +
+    pop(tube(t1) + tube(t2) + dot(t1, 'fi', 12) + dot(t2, 'fi', 12, 5), .5) + pop(stack(230, 394, 88, 2), .1, -80) + pop(stack(230, 632, 88, 2, { top: 'fa' }), .3, -80) + pop(lab(230, 438, 'LTE packet core') + lab(230, 680, '5G core'), .5) +
+    pop(office(346), .4, -60) + pop(office(584) + mast(752, 632, 120), .6, -60) + pop(lab(630, 438, 'Enterprise APN') + lab(630, 680, 'Private 5G', '(for industries)'), .8) +
     pop(homes.map(y => `<path class="la" style="stroke-width:6" d="M972,${y + 14} C1040,${y + 14} 1040,440 1110,440"/>`).join('') + `<path class="l" style="stroke-width:46;stroke-linecap:butt" d="M1150,440 H1380"/><path class="la flow" style="stroke-width:12" d="M1150,440 H1380"/>`, .8) +
     pop(homes.map(house).join(''), .4, -50) + pop(stack(1150, 556, 94), .5, -80) +
     pop(`<circle class="face fp" cx="${gx}" cy="${gy}" r="${r}"/><path class="la" d="M${gx - r},${gy} h${2 * r} M${gx},${gy - r} v${2 * r} M${gx - 70},${gy - 43} h140 M${gx - 70},${gy + 43} h140"/><ellipse class="la" cx="${gx}" cy="${gy}" rx="38" ry="${r}"/>`, .7, -50) +
