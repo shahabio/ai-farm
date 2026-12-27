@@ -28,12 +28,12 @@ const KIT = (() => {
   };
   const tx = (x, y, s, c = 's', e = '') => `<text x="${x}" y="${y}" class="${c}" ${e}>${s}</text>`;
   /* Server and GPU diagrams are drawn from the front, as in the rack sample.
-     unit: t = name, s = second line, c = line color, led = lights, gpu = number of GPU tiles, solid = how many are filled, tile = one named GPU bar */
-  const unit = (x, y, w, h, { t = '', s = '', c = 'line', led = 0, gpu = 0, solid = gpu, tile = '', g = 'fb', cls = 's' } = {}) => {
-    const low = gpu > 1, ty = low ? y + 40 : y + h / 2 + (s ? -8 : 11), on = c === 'line' ? 'fa' : 'f' + c[0];
-    let o = `<rect class="fp" style="stroke:var(--${c === 'ink' ? 'ink' : c});stroke-width:3" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>` + (t ? tx(x + 18, ty, t, cls) : '') + (s ? tx(x + 18, ty + 40, s, 's fm') : '');
+     unit: t = name, s = second line, c = line color, led = lights, gpu = number of GPU tiles, solid = how many are filled, tile = one named GPU bar, spec = lines of parts under the name, cols = GPU tiles in a row */
+  const unit = (x, y, w, h, { t = '', s = '', c = 'line', led = 0, gpu = 0, solid = gpu, tile = '', g = 'fb', cls = 's', spec = null, cols = 4 } = {}) => {
+    const low = gpu > 1 || spec, top = spec ? 44 + spec.length * 32 : 56, ty = spec ? y + 33 : low ? y + 40 : y + h / 2 + (s ? -8 : 11), on = c === 'line' ? 'fa' : 'f' + c[0];
+    let o = `<rect class="fp" style="stroke:var(--${c === 'ink' ? 'ink' : c});stroke-width:3" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>` + (t ? tx(x + 18, ty, t, cls) : '') + (s ? tx(x + 18, ty + 40, s, 's fm') : '') + (spec || []).map((l, i) => tx(x + 18, ty + 32 * (i + 1), l, 's fm')).join('');
     for (let i = 0; i < led; i++) o += `<circle class="led ${on}" style="opacity:${[1, .45, 1, .45, .25][i % 5]};${blink()}" cx="${x + w - 20 - i * 17}" cy="${low ? y + 30 : y + h / 2}" r="5.5"/>`;
-    if (low) { const cw = (w - 32 - 24) / 4, rows = Math.ceil(gpu / 4), ch = (h - 56 - 14 - (rows - 1) * 8) / rows; for (let i = 0; i < gpu; i++) o += `<rect class="${i < solid ? g : 'opt'}" x="${f(x + 16 + (i % 4) * (cw + 8))}" y="${f(y + 56 + (i >> 2) * (ch + 8))}" width="${f(cw)}" height="${f(ch)}" rx="4"/>`; }
+    if (gpu > 1) { const cw = (w - 32 - (cols - 1) * 8) / cols, rows = Math.ceil(gpu / cols), ch = (h - top - (spec ? 10 : 14) - (rows - 1) * 8) / rows; for (let i = 0; i < gpu; i++) o += `<rect class="${i < solid ? g : 'opt'}" x="${f(x + 16 + (i % cols) * (cw + 8))}" y="${f(y + top + Math.floor(i / cols) * (ch + 8))}" width="${f(cw)}" height="${f(ch)}" rx="4"/>`; }
     if (gpu === 1) o += `<rect class="${g}" x="${f(x + w - h * .7 - 14)}" y="${y + 14}" width="${f(h * .7)}" height="${h - 28}" rx="4"/>`;
     if (tile) o += `<rect class="${g}" x="${x + 14}" y="${y + 14}" width="${w - 28}" height="${h - 28}" rx="4"/>` + tx(x + w / 2, y + h / 2 + 12, tile, 't mid fg');
     return o;
