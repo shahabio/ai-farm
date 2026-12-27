@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="cold-yellow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FarTech: AI farm questionnaire</title>
+<script>try { if (localStorage.getItem('fartech-form-lang') === 'en') { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; } } catch {}</script>
+<style>
+/*THEMES*/
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+/* both languages are in the page, and only the chosen one shows */
+html[lang=en] [lang=fa],html[lang=fa] [lang=en]{display:none}
+html[lang=fa]{--disp:Vazirmatn,system-ui,"Segoe UI",Tahoma,sans-serif;--body:var(--disp)}
+html[lang=fa] body{line-height:1.8}html[lang=fa] :is(h1,h2){line-height:1.45}
+html{scroll-behavior:smooth;scroll-padding-top:32px;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:18px/1.55 var(--body);min-height:100vh}
+/* the same floor tiles as the presentation */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;background:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:160px 160px}
+:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+.wrap{position:relative;max-width:1160px;margin:0 auto;padding:56px 32px 96px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:72px}
+.logo{height:58px;display:block}
+.logo path:not([class]){fill:var(--ink)}.logo .st0,.logo .st1{fill:var(--b)}
+
+/* progress rack: one server per section, one light per question */
+aside{position:sticky;top:56px;align-self:start}
+.rack{margin-top:44px;padding:10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);display:grid;gap:8px}
+.rack a{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;padding:14px 14px 16px;border-radius:4px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:16px;font-weight:600;line-height:1.3}
+.rack a:hover{background:var(--glow)}
+.rack .shape{width:28px;height:28px;grid-row:span 2}
+.leds{grid-column:2;display:flex;gap:7px;margin-top:12px}
+.leds i{width:14px;height:6px;border-radius:2px;background:var(--line);transition:background .3s}
+.leds i.on{background:var(--a)}
+#count{margin-top:14px;color:var(--mute);font-size:16px;font-variant-numeric:tabular-nums}
+
+#lang{position:absolute;top:60px;inset-inline-end:32px;padding:9px 18px;font-size:16px}
+h1{font:700 48px/1.1 var(--disp);text-wrap:balance}main h1{padding-inline-end:130px}
+.intro{margin-top:16px;color:var(--mute);max-width:60ch}
+.pdf{margin-top:14px}.pdf a{color:var(--b);text-underline-offset:5px}.pdf a:hover{color:var(--ink)}
+h2{font:700 32px/1.2 var(--disp);margin:72px 0 8px;display:flex;align-items:center;gap:18px}
+.shape{flex:none;width:46px;height:46px;color:var(--b)}
+.q{padding:28px 0;border-bottom:1px solid var(--line)}
+section .q:last-child{border-bottom:0}
+label{display:block}
+label b{display:block;font-size:20px;font-weight:600}
+label small{display:block;margin-top:4px;font-size:inherit;color:var(--mute);max-width:66ch}
+textarea{display:block;width:100%;margin-top:12px;padding:12px 14px;font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:6px;transition:border-color .2s}
+textarea{min-height:92px;resize:vertical;field-sizing:content}
+textarea:hover{border-color:var(--mute)}
+textarea:focus{outline:0;border-color:var(--a)}
+.trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.send{margin-top:48px;display:flex;flex-wrap:wrap;gap:14px}
+button{font:600 18px/1.2 var(--body);color:var(--ink);padding:14px 24px;border:2px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;transition:border-color .2s}
+button:hover{border-color:var(--ink)}
+button.main{background:var(--a);border-color:var(--a);color:var(--bg)}
+button.main:hover{border-color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+#status{scroll-margin:32px;margin-top:20px;min-height:1.6em;max-width:60ch}
+#status.bad{padding-inline-start:14px;border-inline-start:4px solid var(--b)}
+
+#done{min-height:100vh;padding:32px;display:grid;justify-items:center;align-content:center;gap:20px;text-align:center;outline:0}
+#done .logo{height:84px;margin-bottom:28px}#done p{font-size:22px;color:var(--mute)}#done button{margin-top:20px}
+
+@media(max-width:860px){
+  .wrap{display:block;padding:28px 20px 72px}
+  aside{position:static;margin-bottom:44px}
+  .rack{margin-top:28px}
+  #lang{top:36px;inset-inline-end:20px}main h1{padding:0}
+  h1{font-size:36px}h2{font-size:28px;margin-top:56px}
+}
+@media(max-width:520px){.send button{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="page">
+  <button type="button" id="lang"><span lang="en">فارسی</span><span lang="fa">English</span></button>
+  <aside>
+    <!--LOGO-->
+    <nav class="rack"><!--RACK--></nav>
+    <p id="count"></p>
+  </aside>
+  <main>
+    <h1><span lang="en">AI farm questionnaire</span><span lang="fa">پرسش‌نامه زیرساخت هوش مصنوعی</span></h1>
+    <p class="intro"><span lang="en">Your answers help us size your AI infrastructure and estimate its cost. Skip anything you don't know yet. Your answers stay safe with us.</span><span lang="fa">پاسخ‌های شما به ما کمک می‌کند ظرفیت و هزینه زیرساخت هوش مصنوعی شما را برآورد کنیم. اگر پاسخ پرسشی را هنوز نمی‌دانید، از آن بگذرید. پاسخ‌هایتان نزد ما محفوظ می‌ماند.</span></p>
+    <p class="pdf"><a href="AI-Infrastructure-Questions-EN.pdf" target="_blank" rel="noopener"><span lang="en">See all the questions on one page (PDF)</span><span lang="fa">همه پرسش‌ها در یک صفحه (PDF، به انگلیسی)</span></a></p>
+    <form id="form">
+      <label class="trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+      <!--SECTIONS-->
+      <div class="send">
+        <button class="main" id="send"><span lang="en">Send answers</span><span lang="fa">ارسال پاسخ‌ها</span></button>
+        <button type="button" id="download"><span lang="en">Download for Excel</span><span lang="fa">دانلود برای اکسل</span></button>
+      </div>
+      <p id="status" role="status"></p>
+    </form>
+  </main>
+</div>
+<div id="done" tabindex="-1" hidden>
+  <!--LOGO-->
+  <h1><span lang="en">Your answers were sent</span><span lang="fa">پاسخ‌های شما ارسال شد</span></h1>
+  <p><span lang="en">Thank you. You can close this window now.</span><span lang="fa">سپاسگزاریم. اکنون می‌توانید این پنجره را ببندید.</span></p>
+  <button type="button" id="edit"><span lang="en">Change my answers</span><span lang="fa">ویرایش پاسخ‌ها</span></button>
+</div>
+<script src="config.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), form = $('form'), root = document.documentElement, KEY = 'fartech-form';
+  const areas = [...form.querySelectorAll('textarea')];
+  const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+  const TEXT = {
+    en: { title: 'FarTech: AI farm questionnaire', count: (n, all) => `${n} of ${all} answered`, empty: 'Answer at least one question first.', busy: 'Sending…',
+      off: 'Sending is not set up yet. Use "Download for Excel" and send us the file.',
+      bad: 'We could not confirm that your answers arrived. They are still saved in this browser. Try again, or download them and send us the file.' },
+    fa: { title: 'فارتک: پرسش‌نامه زیرساخت هوش مصنوعی', count: (n, all) => `${n.toLocaleString('fa-IR')} از ${all.toLocaleString('fa-IR')} پاسخ داده شده`, empty: 'ابتدا دست‌کم به یک پرسش پاسخ دهید.', busy: 'در حال ارسال…',
+      off: 'ارسال هنوز راه‌اندازی نشده است. از «دانلود برای اکسل» استفاده کنید و فایل را برای ما بفرستید.',
+      bad: 'نتوانستیم رسیدن پاسخ‌ها را تأیید کنیم. پاسخ‌ها هنوز در این مرورگر ذخیره‌اند. دوباره تلاش کنید، یا آن‌ها را دانلود کنید و فایل را برای ما بفرستید.' },
+  };
+
+  /* draft: the id stays the same, so sending again updates the same row in the sheet */
+  let draft = {}; try { draft = JSON.parse(store.get(KEY)) || {}; } catch {}
+  const id = draft.id || Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
+  areas.forEach(a => a.value = draft[a.name] || '');
+  const save = () => store.set(KEY, JSON.stringify({ id, ...Object.fromEntries(areas.map(a => [a.name, a.value])) }));
+
+  let state = '';
+  const paint = () => {
+    const t = TEXT[root.lang], n = areas.filter(a => a.value.trim()).length;
+    document.title = t.title;
+    $('count').textContent = t.count(n, areas.length);
+    $('status').textContent = t[state] || '';
+    $('status').className = ['off', 'bad', 'empty'].includes(state) ? 'bad' : '';
+    areas.forEach(a => {
+      a.dir = a.value.trim() ? 'auto' : root.dir;
+      document.querySelector(`[data-led="${a.id}"]`).classList.toggle('on', !!a.value.trim());
+    });
+  };
+  const say = s => { state = s; paint(); if (s) $('status').scrollIntoView({ block: 'nearest' }); };
+  form.addEventListener('input', () => { save(); say(''); });
+  $('lang').onclick = () => {
+    root.lang = root.lang === 'fa' ? 'en' : 'fa'; root.dir = root.lang === 'fa' ? 'rtl' : 'ltr';
+    store.set('fartech-form-lang', root.lang); paint();
+  };
+  paint();
+
+  const show = done => { $('page').hidden = done; $('done').hidden = !done; scrollTo(0, 0); if (done) $('done').focus(); };
+  $('edit').onclick = () => show(false);
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!areas.some(a => a.value.trim())) return say('empty');
+    if (typeof SHEET_URL === 'undefined' || !SHEET_URL) return say('off');
+    save();
+    /* one customer, so the sheet's Company column always gets the same word */
+    const body = JSON.stringify({ id, website: form.website.value, company: 'Customer', answers: Object.fromEntries(areas.map(a => [a.name, a.value])) });
+    areas.forEach(a => a.readOnly = true); $('send').disabled = true; say('busy');
+    try {
+      /* no content-type header: a plain-text request is the kind Google Apps Script accepts from another site */
+      const res = await fetch(SHEET_URL, { method: 'POST', body, signal: AbortSignal.timeout(45000) });
+      if (!(await res.json()).ok) throw 0;
+      say(''); show(true);
+    } catch { say('bad'); }
+    areas.forEach(a => a.readOnly = false); $('send').disabled = false;
+  });
+
+  $('download').onclick = () => {
+    /* a leading = + - @ would run as a formula in Excel, so it gets a ' in front */
+    const cell = v => '"' + String(v).replace(/^(?=[=+\-@\t\r])/, "'").replace(/"/g, '""') + '"';
+    const topic = a => form.querySelector(`label[for="${a.id}"] b [lang="${root.lang}"]`).textContent;
+    const rows = [root.lang === 'fa' ? ['پرسش', 'پاسخ'] : ['Question', 'Answer'], ...areas.map(a => [topic(a), a.value])];
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' }));
+    a.download = 'ai-farm-answers.csv'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+})();
+</script>
+</body>
+</html>
