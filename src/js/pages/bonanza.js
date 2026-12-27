@@ -9,14 +9,14 @@
     'M6,18 H74 M6,42 H74 M6,66 H44',
     'M4,64 A36,36 0 1 1 76,64 M40,64 L58,34',
   ];
-  const need = (i, name, val, sub) => { const x = 80 + i * 375; return pop(`<path class="la" style="stroke-width:7" transform="translate(${x},560) scale(.8)" d="${icon[i]}"/>` + tx(x + 80, 606, name, 't') + (val ? tx(x, 710, val, 'h') + tx(x, 754, sub) : tx(x, 704, 'Target needed', 't fm')), (.8 + i * .15).toFixed(2)); };
+  const need = (i, name, val, sub) => { const x = 80 + i * 375; return pop(`<path class="la" style="stroke-width:7" transform="translate(${x},560) scale(.8)" d="${icon[i]}"/>` + tx(x + 80, 606, name, 't') + [].concat(val).map((v, j) => tx(x + j * 150, 710, v, 'h') + tx(x + j * 150, 754, [].concat(sub)[j])).join(''), (.8 + i * .15).toFixed(2)); };
   const person = (x, y, k, c) => `<g transform="translate(${x},${y}) scale(${k})"><path class="face ${c}" d="M-62,128 C-62,36 62,36 62,128 Z"/><circle class="face ${c}" r="38"/></g>`;
   PAGES.push({
     id: 'bonanza-needs', name: 'Bonanza: requirements',
-    html: `<h2>Bonanza: requirements</h2><p class="sub">An AI chatbot that answers questions from aircraft manuals.</p><svg viewBox="0 0 1600 900">
+    html: `<h2>Bonanza: requirements</h2><p class="sub">An AI chatbot that answers questions from aircraft manuals. Targets, not tested yet.</p><svg viewBox="0 0 1600 900">
       <path class="l" d="M80,476 H960"/><g class="flight"><g transform="translate(110,172) scale(1.28)">${plane}</g></g>
       ${pop(person(1078, 262, 1, 'fp') + person(1218, 262, 1, 'fp') + person(1148, 296, 1.15, 'fa'), .5)}${pop(tx(1300, 372, '45', 'h', 'style="font-size:190px"') + tx(1390, 440, 'concurrent users', 's mid'), .7)}
-      ${need(0, 'Performance', '43 of 45', 'answers accepted')}${need(1, 'Response Time')}${need(2, 'Token Usage', '8,704', 'tokens per question')}${need(3, 'Token/Second')}</svg>`,
+      ${need(0, 'Performance', '43 of 45', 'answers accepted')}${need(1, 'Response Time', ['4 s', '35 s'], ['first word', 'full answer'])}${need(2, 'Token Usage', '8,704', 'tokens per question')}${need(3, 'Token/Second', '20', 'for each user, at least')}</svg>`,
   });
 
   /* solution: manuals feed search and fine-tuning, both feed the live servers */
@@ -29,9 +29,9 @@
       ${draw(up, 'lb', .5, 'stroke-width:6')}${draw(down, 'la', .5, 'stroke-width:6')}${dot(up, 'fb', 16)}${dot(down, 'fa', 16, -8)}
       ${pop(books, .1, -60)}${pop(lab(212, 580, 'Manuals'), .4)}
       ${pop(rack(440, 188, 340, [{ h: 176, t: 'GPU server, 8 × H200', c: 'b', gpu: 8 }]), .35, -60)}${pop(lab(610, 440, 'Fine-tuning Qwen'), .6)}
-      ${pop(`<path class="face fp" d="M525,530 v120 a85,28 0 0 0 170,0 v-120"/><path class="li" d="M525,590 a85,28 0 0 0 170,0"/><ellipse class="face fa" cx="610" cy="530" rx="85" ry="28"/>`, .5, -60)}${pop(lab(610, 734, 'Milvus search'), .75)}
+      ${pop(`<path class="face fp" d="M525,530 v120 a85,28 0 0 0 170,0 v-120"/><path class="li" d="M525,590 a85,28 0 0 0 170,0"/><ellipse class="face fa" cx="610" cy="530" rx="85" ry="28"/>`, .5, -60)}${pop(lab(610, 734, 'Milvus + BGE-M3'), .75)}
       ${pop(rack(870, 186, 320, [{ h: 52, t: 'Service switch', c: 'a', led: 4 }, { h: 52, t: 'CPU server', led: 3 }, { h: 114, t: 'H100', cls: 't', c: 'b', gpu: 1 }, { h: 114, t: 'L40S', cls: 't', c: 'a', gpu: 1, g: 'fa' }]), .7, -60)}${pop(lab(1030, 624, 'Live service', 'Qwen, in hybrid mode') + tx(1030, 708, 'on Supermicro servers', 's mid'), .95)}
-      ${pop(`<g transform="translate(-27,0)">${unit(1335, 502, 160, 46, { led: 5 })}<rect class="face fp" x="1305" y="346" width="220" height="146" rx="10"/><rect class="fa" x="1396" y="368" width="106" height="36" rx="8"/><path class="l" style="stroke-width:9" d="M1332,434 h120 M1332,464 h78"/></g>`, .9, -60)}${pop(lab(1388, 624, 'DGX Spark', 'Customer’s desktop'), 1.15)}</svg>`,
+      ${pop(`<g transform="translate(-27,0)">${unit(1335, 502, 160, 46, { led: 5 })}<rect class="face fp" x="1305" y="346" width="220" height="146" rx="10"/><rect class="fa" x="1396" y="368" width="106" height="36" rx="8"/><path class="l" style="stroke-width:9" d="M1332,434 h120 M1332,464 h78"/></g>`, .9, -60)}${pop(lab(1388, 624, 'DGX Spark', 'C++ / Qt app'), 1.15)}</svg>`,
   });
 
   /* results */
